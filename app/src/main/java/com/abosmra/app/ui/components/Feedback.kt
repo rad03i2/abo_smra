@@ -33,6 +33,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -166,7 +168,10 @@ fun EmptyState(
     }
 }
 
-/** شريط تنبيه داخل الصفحة (مخزون منخفض، ديون متأخرة…) */
+/**
+ * شريط تنبيه داخل الصفحة (مخزون منخفض، ديون متأخرة…).
+ * الإجراء يظهر بجانب النص، وينزل تحته إن كان الخط مكبَّرًا أو الشاشة ضيقة حتى لا يُعصَر النص في عمود رفيع.
+ */
 @Composable
 fun InlineBanner(
     text: String,
@@ -177,6 +182,23 @@ fun InlineBanner(
     onAction: (() -> Unit)? = null,
 ) {
     val t = tone.colors()
+    val hasAction = actionText != null && onAction != null
+    val density = LocalDensity.current
+    val windowWidth = LocalWindowInfo.current.containerSize.width // 0 = غير معروف بعد
+    val narrow = windowWidth in 1 until (340 * density.density).toInt()
+    val stacked = hasAction && (density.fontScale > 1.15f || narrow)
+    val body = Abo.type.bodySmall.copy(fontSize = Abo.type.body.fontSize)
+    val action: @Composable () -> Unit = {
+        Text(
+            actionText.orEmpty(),
+            Modifier
+                .clip(AboShapes.pill)
+                .bounceClick(onClick = { onAction?.invoke() })
+                .padding(horizontal = 12.dp, vertical = 6.dp),
+            style = Abo.type.label,
+            color = t.fg,
+        )
+    }
     Row(
         modifier
             .fillMaxWidth()
@@ -188,17 +210,14 @@ fun InlineBanner(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Glyph(icon, null, size = 26.dp, tint = t.fg)
-        Text(text, Modifier.weight(1f), style = Abo.type.bodySmall.copy(fontSize = Abo.type.body.fontSize), color = t.fg)
-        if (actionText != null && onAction != null) {
-            Text(
-                actionText,
-                Modifier
-                    .clip(AboShapes.pill)
-                    .bounceClick(onClick = onAction)
-                    .padding(horizontal = 12.dp, vertical = 6.dp),
-                style = Abo.type.label,
-                color = t.fg,
-            )
+        if (stacked) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(text, style = body, color = t.fg)
+                action()
+            }
+        } else {
+            Text(text, Modifier.weight(1f), style = body, color = t.fg)
+            if (hasAction) action()
         }
     }
 }
