@@ -1,26 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- ملف مولَّد تلقائيًا من tools/icons/android.mjs — لا تعدّله يدويًا -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- cylinder body -->
     <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M38,44 Q38,36 46,36 L62,36 Q70,36 70,44 L70,78 Q70,86 62,86 L46,86 Q38,86 38,78 Z" />
-    <!-- neck -->
+        android:pathData="M50.4 38H57.6A14.4 14.4 0 0 1 72 52.4V68.2A5.8 5.8 0 0 1 66.2 74H41.8A5.8 5.8 0 0 1 36 68.2V52.4A14.4 14.4 0 0 1 50.4 38Z"
+        android:fillColor="#FFFFFFFF" />
     <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M48,28 L60,28 L60,36 L48,36 Z" />
-    <!-- valve handle -->
+        android:pathData="M43.75 41.13V29.89A3.89 3.89 0 0 1 47.64 26H60.36A3.89 3.89 0 0 1 64.25 29.89V41.13"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
     <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M44,22 L64,22 Q66,22 66,24 L66,27 Q66,28 64,28 L44,28 Q42,28 42,27 L42,24 Q42,22 44,22 Z" />
-    <!-- flame -->
+        android:pathData="M53.08 31.4H54.92A2.14 2.14 0 0 1 57.06 33.54V37.36A2.14 2.14 0 0 1 54.92 39.5H53.08A2.14 2.14 0 0 1 50.94 37.36V33.54A2.14 2.14 0 0 1 53.08 31.4Z"
+        android:fillColor="#FFFFFFFF" />
     <path
-        android:fillColor="#FFFF7A1A"
-        android:pathData="M54,50 C60,57 63,62 63,67 C63,73 59,77 54,77 C49,77 45,73 45,67 C45,62 48,58 51,55 C51,58 52,60 54,60 C56,58 56,54 54,50 Z" />
+        android:pathData="M43.2 82L64.8 82"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
     <path
-        android:fillColor="#FFFFC247"
-        android:pathData="M54,64 C57,67 58,69 58,71 C58,74 56,75 54,75 C52,75 50,74 50,71 C50,69 52,67 54,64 Z" />
+        android:pathData="M54 47.74C57.45 51.79 61.5 55.54 61.5 61.09A7.5 7.5 0 1 1 46.5 61.09C46.5 58.09 47.7 55.84 49.35 54.19C49.58 56.36 50.63 57.71 52.28 58.31C52.58 54.56 51.83 51.34 54 47.74Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="47.74" android:endX="0" android:endY="68.74">
+                <item android:offset="0" android:color="#FFFFA53D" />
+                <item android:offset="1" android:color="#FFEC560C" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M54 56.34C55.7 58.32 57.69 60.03 57.69 62.73A3.69 3.69 0 1 1 50.31 62.73C50.31 60.74 51.73 59.18 52.72 58.18C52.86 59.32 53.43 60.03 54.28 60.31C54.36 59.03 53.72 57.76 54 56.34Z"
+        android:fillColor="#FFFFE2A6" />
 </vector>

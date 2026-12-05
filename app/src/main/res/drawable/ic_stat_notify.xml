@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ملف مولَّد تلقائيًا من tools/icons/android.mjs — لا تعدّله يدويًا -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M10.9 6.17H13.1A4.4 4.4 0 0 1 17.5 10.57V16.9A1.76 1.76 0 0 1 15.74 18.66H8.26A1.76 1.76 0 0 1 6.5 16.9V10.57A4.4 4.4 0 0 1 10.9 6.17ZM12 9.27C13.29 10.79 14.8 12.19 14.8 14.26A2.8 2.8 0 1 1 9.2 14.26C9.2 13.14 9.65 12.3 10.26 11.68C10.35 12.49 10.74 13 11.36 13.22C11.47 11.82 11.19 10.62 12 9.27Z"
+        android:fillType="evenOdd"
+        android:fillColor="#FFFFFFFF" />
+    <path
+        android:pathData="M8.7 7.3V4A1.4 1.4 0 0 1 10.1 2.6H13.9A1.4 1.4 0 0 1 15.3 4V7.3"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M11.72 4.21H12.28A0.65 0.65 0 0 1 12.93 4.86V6.06A0.65 0.65 0 0 1 12.28 6.71H11.72A0.65 0.65 0 0 1 11.07 6.06V4.86A0.65 0.65 0 0 1 11.72 4.21Z"
+        android:fillColor="#FFFFFFFF" />
+    <path
+        android:pathData="M8.7 21.4L15.3 21.4"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

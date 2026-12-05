@@ -2,4 +2,5 @@
 <resources>
     <color name="ic_launcher_bg_page">#FFF2F5FA</color>
     <color name="ic_launcher_bg">#FF0A2A5E</color>
+    <color name="shortcut_bg">#FFEAF1FC</color>
 </resources>
