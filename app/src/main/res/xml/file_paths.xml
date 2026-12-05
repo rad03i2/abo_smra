@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- مجلد مؤقت لكشوف الحساب (صورة / PDF) التي يشاركها المستخدم مع تطبيقات أخرى -->
+<!-- مجلدات مؤقتة: كشوف الحساب (صورة / PDF) التي يشاركها المستخدم، وملف التحديث الذي يسلّمه التطبيق لمثبّت النظام -->
 <paths>
     <cache-path name="shared" path="shared/" />
+    <cache-path name="updates" path="updates/" />
 </paths>

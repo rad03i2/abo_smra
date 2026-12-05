@@ -2,9 +2,14 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!--
-        لا أذونات للإنترنت ولا للتخزين ولا للموقع: التطبيق يعمل بالكامل على الهاتف.
-        إذن البصمة (USE_BIOMETRIC) تضيفه مكتبة androidx.biometric تلقائيًا وهو لا يطلب شيئًا من المستخدم.
+        الإنترنت وتثبيت التطبيقات يُستعملان لشيء واحد فقط: «الإعدادات ← تحديث التطبيق».
+        لا يتصل التطبيق بالشبكة إلا بعد أن يضغط المستخدم زر التحقق، وهو يقرأ أحدث إصدار منشور على GitHub وينزّل ملفه،
+        ولا يُرسل أي شيء من بيانات التطبيق. لا تحليلات ولا إعلانات (انظر docs/DECISIONS.md القرار 27).
+        REQUEST_INSTALL_PACKAGES يلزم ليفتح التطبيق شاشة تثبيت النظام لملف التحديث، والنظام يطلب موافقة المستخدم دائمًا.
+        لا أذونات للتخزين ولا للموقع. إذن البصمة (USE_BIOMETRIC) تضيفه مكتبة androidx.biometric تلقائيًا.
     -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <application
         android:name=".AboApplication"
@@ -14,6 +19,7 @@
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
         android:supportsRtl="true"
         android:theme="@style/Theme.AboSmra">
 

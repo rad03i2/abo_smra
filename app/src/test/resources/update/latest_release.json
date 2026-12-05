@@ -1,0 +1,37 @@
+{
+  "url": "https://api.github.com/repos/rad03i2/abo_smra/releases/470275343",
+  "assets_url": "https://api.github.com/repos/rad03i2/abo_smra/releases/470275343/assets",
+  "upload_url": "https://uploads.github.com/repos/rad03i2/abo_smra/releases/470275343/assets{?name,label}",
+  "html_url": "https://github.com/rad03i2/abo_smra/releases/tag/v3.0",
+  "id": 470275343,
+  "node_id": "RE_kwDOV90eo84cB9UP",
+  "tag_name": "v3.0",
+  "target_commitish": "84d54edf8b49d10c09758addd51ff63480965cd9",
+  "name": "أبو سمرة 3.0",
+  "draft": false,
+  "immutable": false,
+  "prerelease": false,
+  "created_at": "2026-12-05T11:30:17Z",
+  "updated_at": "2026-12-05T11:46:11Z",
+  "published_at": "2026-12-05T11:46:11Z",
+  "assets": [
+    {
+      "url": "https://api.github.com/repos/rad03i2/abo_smra/releases/assets/836475137",
+      "id": 836475137,
+      "node_id": "RA_kwDOV90eo84x25kB",
+      "name": "AboSmra.apk",
+      "label": "",
+      "content_type": "application/vnd.android.package-archive",
+      "state": "uploaded",
+      "size": 2535525,
+      "digest": "sha256:ff2b0a94e38e9853fbdec428ba1b967ae9fe828e1dbcd835a74f05c097463bc6",
+      "download_count": 0,
+      "created_at": "2026-12-05T11:46:10Z",
+      "updated_at": "2026-12-05T11:46:10Z",
+      "browser_download_url": "https://github.com/rad03i2/abo_smra/releases/download/v3.0/AboSmra.apk"
+    }
+  ],
+  "tarball_url": "https://api.github.com/repos/rad03i2/abo_smra/tarball/v3.0",
+  "zipball_url": "https://api.github.com/repos/rad03i2/abo_smra/zipball/v3.0",
+  "body": "\nإعادة بناء كاملة للتطبيق بتصميم جديد، مع بقاء الحسابات والبيانات كما هي تمامًا.\n\n### الجديد\n- **تصميم جديد بالكامل:** ألوان هادئة، خط عربي واضح، حركات ناعمة، ووضع داكن للاستعمال ليلًا.\n- **أيقونات ورسوم أصلية** رُسمت خصيصًا للتطبيق (اسطوانات غاز، معامل، زبائن، تقارير…) وأيقونة جديدة للتطبيق.\n- **تعديل أي عملية** (بيع، تسديد، تعبئة، دفعة معمل) من كشف الحساب.\n- **حذف آمن:** بعد أي حذف يظهر زر «تراجع»، والمحذوفات تبقى 30 يومًا في «سلة المحذوفات» ويمكن استرجاعها.\n- **عمر الدين:** كل زبون عليه دين يظهر بلون يدل على المدة (أخضر أقل من 15 يومًا، أصفر حتى 30، أحمر أكثر من 30)، مع فلتر «المتأخرون».\n- **تذكير الزبون** بالدين عبر واتساب أو رسالة نصية، بنص جاهز يمكنك تعديله.\n- **مشاركة كشف حساب الزبون** كصورة أو ملف PDF أو نص.\n- **إغلاق اليوم:** ملخص مبيعات اليوم وتسديداته جاهز للمشاركة.\n- **تنبيه نقص المخزون** عندما تقل الاسطوانات الممتلئة عن الحد الذي تحدده، وتذكير بأخذ نسخة احتياطية.\n- **سعر خاص لكل زبون** عند البيع.\n- **قفل التطبيق** برمز من 4 أرقام أو بالبصمة، مع إخفاء محتواه في شاشة التطبيقات الأخيرة.\n- **شاشة ترحيب** للمستخدم الجديد، وخيارات لحجم الخط وتقليل الحركة.\n- **اختصارات** عند الضغط المطوّل على أيقونة التطبيق: بيع، تسديد، تعبئة، زبون جديد.\n\n### كما كان\n- الحسابات نفسها بالضبط: الديون والمخزون والأرباح والتقارير.\n- التوقيع نفسه: التثبيت فوق النسخة القديمة يحفظ كل بياناتك.\n- ملفات النسخ الاحتياطي القديمة تُستورد دون أي مشكلة.\n- لا يحتاج التطبيق إلى إنترنت، ولا يرسل بياناتك إلى أي مكان.\n"
+}
