@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    كل نصوص التطبيق هنا (لا نصوص داخل الكود).
+    الأرقام تُمرَّر جاهزة (أرقام لاتينية بفواصل آلاف) عبر %s حتى لا يتغير شكلها بين الأجهزة.
+    الجمع العربي: zero / one / two / few (3–10) / many (11–99) / other.
+-->
 <resources>
     <string name="app_name">أبو سمرة</string>
 
@@ -19,9 +24,561 @@
     <string name="action_start">ابدأ</string>
     <string name="action_continue">متابعة</string>
     <string name="action_more">المزيد</string>
+    <string name="action_show_all">عرض الكل</string>
+    <string name="action_retry">حاول مرة أخرى</string>
+    <string name="none">لا يوجد</string>
 
     <!-- وصف للأيقونات بلا نص -->
     <string name="cd_increase">زيادة</string>
     <string name="cd_decrease">إنقاص</string>
     <string name="cd_clear">مسح النص</string>
+    <string name="cd_open_customer">فتح حساب %s</string>
+    <string name="cd_backspace">مسح رقم</string>
+    <string name="cd_page_indicator">الصفحة %1$s من %2$s</string>
+
+    <!-- التنقل -->
+    <string name="tab_home">الرئيسية</string>
+    <string name="tab_customers">الزبائن</string>
+    <string name="tab_factories">المعامل</string>
+    <string name="tab_reports">التقارير</string>
+    <string name="tab_settings">الإعدادات</string>
+
+    <!-- جموع -->
+    <plurals name="cylinders">
+        <item quantity="zero">لا اسطوانات</item>
+        <item quantity="one">اسطوانة واحدة</item>
+        <item quantity="two">اسطوانتان</item>
+        <item quantity="few">%s اسطوانات</item>
+        <item quantity="many">%s اسطوانة</item>
+        <item quantity="other">%s اسطوانة</item>
+    </plurals>
+    <plurals name="customers_count">
+        <item quantity="zero">لا زبائن</item>
+        <item quantity="one">زبون واحد</item>
+        <item quantity="two">زبونان</item>
+        <item quantity="few">%s زبائن</item>
+        <item quantity="many">%s زبونًا</item>
+        <item quantity="other">%s زبون</item>
+    </plurals>
+    <plurals name="factories_count">
+        <item quantity="zero">لا معامل</item>
+        <item quantity="one">معمل واحد</item>
+        <item quantity="two">معملان</item>
+        <item quantity="few">%s معامل</item>
+        <item quantity="many">%s معملًا</item>
+        <item quantity="other">%s معمل</item>
+    </plurals>
+    <plurals name="refills_count">
+        <item quantity="zero">لا تعبئات</item>
+        <item quantity="one">تعبئة واحدة</item>
+        <item quantity="two">تعبئتان</item>
+        <item quantity="few">%s تعبئات</item>
+        <item quantity="many">%s تعبئة</item>
+        <item quantity="other">%s تعبئة</item>
+    </plurals>
+    <plurals name="operations_count">
+        <item quantity="zero">لا عمليات</item>
+        <item quantity="one">عملية واحدة</item>
+        <item quantity="two">عمليتان</item>
+        <item quantity="few">%s عمليات</item>
+        <item quantity="many">%s عملية</item>
+        <item quantity="other">%s عملية</item>
+    </plurals>
+    <plurals name="items_count">
+        <item quantity="zero">لا عناصر</item>
+        <item quantity="one">عنصر واحد</item>
+        <item quantity="two">عنصران</item>
+        <item quantity="few">%s عناصر</item>
+        <item quantity="many">%s عنصرًا</item>
+        <item quantity="other">%s عنصر</item>
+    </plurals>
+    <plurals name="days_count">
+        <item quantity="zero">اليوم</item>
+        <item quantity="one">يوم واحد</item>
+        <item quantity="two">يومان</item>
+        <item quantity="few">%s أيام</item>
+        <item quantity="many">%s يومًا</item>
+        <item quantity="other">%s يوم</item>
+    </plurals>
+    <plurals name="days_ago">
+        <item quantity="zero">اليوم</item>
+        <item quantity="one">منذ يوم</item>
+        <item quantity="two">منذ يومين</item>
+        <item quantity="few">منذ %s أيام</item>
+        <item quantity="many">منذ %s يومًا</item>
+        <item quantity="other">منذ %s يوم</item>
+    </plurals>
+    <plurals name="debtors_count">
+        <item quantity="zero">لا مديونين</item>
+        <item quantity="one">مديون واحد</item>
+        <item quantity="two">مديونان</item>
+        <item quantity="few">%s مديونين</item>
+        <item quantity="many">%s مديونًا</item>
+        <item quantity="other">%s مديون</item>
+    </plurals>
+
+    <!-- الرئيسية -->
+    <string name="home_subtitle">وكيل توزيع الغاز • %s</string>
+    <string name="home_total_debt">إجمالي الديون على الزبائن</string>
+    <string name="home_debtors">عدد المديونين</string>
+    <string name="home_factory_debts">ديون المعامل</string>
+    <string name="home_debt_ratio">نسبة الدين</string>
+    <string name="qa_sale">بيع</string>
+    <string name="qa_payment">تسديد</string>
+    <string name="qa_refill">تعبئة</string>
+    <string name="qa_new_customer">زبون جديد</string>
+    <string name="qa_factory_payment">دفعة</string>
+    <string name="qa_reminder">تذكير</string>
+    <string name="qa_statement">كشف</string>
+    <string name="home_stock_title">مخزون الاسطوانات</string>
+    <string name="stock_full">ممتلئة</string>
+    <string name="stock_empty">فارغة</string>
+    <string name="stock_at_customers">عند الزبائن</string>
+    <string name="home_stock_hint">اضبط المخزون الافتتاحي من الإعدادات ليبدأ الحساب الدقيق للاسطوانات.</string>
+    <string name="low_stock_title">المخزون الممتلئ منخفض</string>
+    <string name="low_stock_body">بقي %s فقط. سجّل تعبئة جديدة قبل أن ينفد.</string>
+    <string name="low_stock_none">نفد المخزون الممتلئ. سجّل تعبئة جديدة.</string>
+    <string name="home_today">اليوم</string>
+    <string name="stat_qty_sold">اسطوانات مباعة</string>
+    <string name="stat_collected">مقبوض (%s)</string>
+    <string name="stat_new_debt">دين جديد (%s)</string>
+    <string name="home_week_title">مبيعات آخر 7 أيام</string>
+    <string name="home_top_debtors">أعلى المديونين</string>
+    <string name="link_reports">التقارير</string>
+    <string name="link_all_customers">كل الزبائن</string>
+    <string name="home_no_debts_title">لا توجد ديون</string>
+    <string name="home_no_debts_body">كل الزبائن مسدّدون. ممتاز!</string>
+    <string name="home_recent">آخر العمليات</string>
+    <string name="home_no_ops_title">لا توجد عمليات بعد</string>
+    <string name="home_no_ops_body">ابدأ بإضافة زبون ثم سجّل أول عملية بيع.</string>
+    <string name="home_aging_title">أعمار الديون</string>
+    <string name="home_day_close">إقفال اليوم</string>
+    <string name="home_day_close_hint">لخّص مبيعات اليوم والمقبوض والمدفوع للمعامل.</string>
+    <string name="backup_reminder_never">لم تحفظ نسخة احتياطية بعد. احفظ نسخة حتى لا تضيع ديونك إذا تغيّر الهاتف.</string>
+    <string name="backup_reminder_old">مضى وقت على آخر نسخة احتياطية (%s). احفظ نسخة جديدة.</string>
+    <string name="backup_reminder_action">احفظ الآن</string>
+
+    <!-- أعمار الديون -->
+    <string name="aging_fresh">أقل من 15 يومًا</string>
+    <string name="aging_mid">من 15 إلى 30 يومًا</string>
+    <string name="aging_over">أكثر من 30 يومًا</string>
+    <string name="aging_overdue_pill">متأخر</string>
+
+    <!-- الزبائن -->
+    <string name="customers_title">الزبائن</string>
+    <string name="customers_subtitle">%1$s • مجموع الديون %2$s</string>
+    <string name="search_hint_customers">ابحث بالاسم أو المنطقة أو الهاتف</string>
+    <string name="search_hint_factories">ابحث عن معمل</string>
+    <string name="filter_all">الكل</string>
+    <string name="filter_debtors">مديونون</string>
+    <string name="filter_settled">مسدّدون</string>
+    <string name="filter_overdue">متأخرون (أكثر من 30 يومًا)</string>
+    <string name="sort_debt">الأعلى دينًا</string>
+    <string name="sort_name">الاسم</string>
+    <string name="sort_recent">الأحدث</string>
+    <string name="sort_oldest">الأقدم دينًا</string>
+    <string name="all_areas">كل المناطق</string>
+    <string name="no_area">بدون منطقة</string>
+    <string name="customers_empty_title">لا يوجد زبائن بعد</string>
+    <string name="customers_empty_body">اضغط «زبون جديد» لإضافة أول زبون.</string>
+    <string name="no_results_title">لا نتائج</string>
+    <string name="no_results_body">جرّب تغيير البحث أو الفلتر.</string>
+    <string name="customer_row_sub">%1$s • %2$s</string>
+    <string name="fab_new_customer">زبون جديد</string>
+
+    <!-- تفاصيل الزبون -->
+    <string name="customer_default_subtitle">زبون</string>
+    <string name="balance_account">الحساب</string>
+    <string name="balance_debt">الدين الحالي</string>
+    <string name="balance_credit">رصيد للزبون</string>
+    <string name="balance_settled">مسدّد</string>
+    <string name="stat_purchases">مرات الشراء</string>
+    <string name="stat_qty_bought">اسطوانات مشتراة</string>
+    <string name="stat_total_bought">إجمالي المشتريات (%s)</string>
+    <string name="stat_total_paid">إجمالي المسدَّد (%s)</string>
+    <string name="empties_held">عند الزبون %s لم يُرجع فارغاتها بعد</string>
+    <string name="custom_price_note">سعر خاص لهذا الزبون: %s</string>
+    <string name="oldest_debt_note">أقدم دين غير مسدَّد: %s</string>
+    <string name="ledger_title">كشف الحساب</string>
+    <string name="ledger_empty_title">لا توجد عمليات</string>
+    <string name="ledger_empty_body">ستظهر هنا كل العمليات مرتبة بالتاريخ.</string>
+    <string name="ledger_show_all">عرض كل العمليات (%s)</string>
+    <string name="ledger_balance">الرصيد %s</string>
+    <string name="customer_delete_title">حذف الزبون؟</string>
+    <string name="customer_delete_text">سينتقل %s وكل عملياته إلى سلة المحذوفات، ويمكنك استعادته خلال 30 يومًا.</string>
+    <string name="customer_deleted">تم حذف %s</string>
+    <string name="entry_delete_title">حذف العملية؟</string>
+    <string name="entry_deleted">تم حذف العملية</string>
+    <string name="entry_actions_title">تفاصيل العملية</string>
+    <string name="call_no_phone">لا يوجد رقم هاتف لهذا الزبون</string>
+    <string name="call_failed">تعذّر فتح تطبيق الاتصال</string>
+
+    <!-- بنود كشف الحساب -->
+    <string name="entry_opening_title">رصيد سابق</string>
+    <string name="entry_opening_customer_detail">دين قبل استخدام التطبيق</string>
+    <string name="entry_opening_factory_detail">مستحق للمعمل قبل استخدام التطبيق</string>
+    <string name="entry_sale_title">بيع %s</string>
+    <string name="entry_refill_title">تعبئة %s</string>
+    <string name="entry_payment_title">تسديد %s</string>
+    <string name="entry_fpay_title">دفعة %s</string>
+    <string name="entry_payment_default">دفعة من الزبون</string>
+    <string name="entry_fpay_default">دفعة للمعمل</string>
+    <string name="entry_price">السعر %s</string>
+    <string name="entry_total">المجموع %s</string>
+    <string name="entry_cost">التكلفة %s</string>
+    <string name="entry_paid">مدفوع %s</string>
+    <string name="entry_paid_full">مدفوع بالكامل</string>
+    <string name="entry_empty_received">فارغ مستلم %s</string>
+    <string name="entry_join">%1$s • %2$s</string>
+    <string name="activity_payment_from">تسديد من %s</string>
+    <string name="activity_received">قبض %s</string>
+    <string name="activity_fpay_to">دفعة لمعمل %s</string>
+    <string name="deleted_customer">زبون محذوف</string>
+    <string name="deleted_factory">معمل محذوف</string>
+
+    <!-- المعامل -->
+    <string name="factories_title">المعامل</string>
+    <string name="factories_subtitle">%1$s • المستحق لهم %2$s</string>
+    <string name="factories_stat_refills">إجمالي التعبئات</string>
+    <string name="factories_stat_qty">اسطوانات معبّأة</string>
+    <string name="factories_stat_cost">إجمالي التكلفة</string>
+    <string name="factories_empty_title">لا توجد معامل بعد</string>
+    <string name="factories_empty_body">أضف معمل التعبئة (مثل معمل الرحمة أو معمل الهدى) لتسجّل التعبئات وحساباتها.</string>
+    <string name="factory_row_sub">%1$s • %2$s</string>
+    <string name="fab_new_factory">معمل جديد</string>
+    <string name="factory_default_subtitle">معمل تعبئة</string>
+    <string name="balance_factory_due">المستحق للمعمل</string>
+    <string name="balance_factory_credit">رصيد لك عند المعمل</string>
+    <string name="stat_refill_count">عدد التعبئات</string>
+    <string name="stat_refill_qty">اسطوانات معبّأة</string>
+    <string name="stat_refill_cost">إجمالي التكلفة (%s)</string>
+    <string name="stat_refill_paid">إجمالي المدفوع (%s)</string>
+    <string name="factory_ledger_title">كشف حساب المعمل</string>
+    <string name="factory_delete_title">حذف المعمل؟</string>
+    <string name="factory_delete_text">سينتقل %s وكل تعبئاته ودفعاته إلى سلة المحذوفات (30 يومًا). سيتغيّر حساب المخزون تبعًا لذلك.</string>
+    <string name="factory_deleted">تم حذف %s</string>
+    <string name="call_no_phone_factory">لا يوجد رقم هاتف لهذا المعمل</string>
+
+    <!-- التقارير -->
+    <string name="reports_title">التقارير والإحصائيات</string>
+    <string name="reports_subtitle">تحليل المبيعات والديون والتعبئة</string>
+    <string name="range_today">اليوم</string>
+    <string name="range_week">7 أيام</string>
+    <string name="range_month">30 يومًا</string>
+    <string name="range_all">الكل</string>
+    <string name="rep_total_sales">إجمالي المبيعات</string>
+    <string name="rep_profit">الربح التقديري: %s</string>
+    <string name="rep_sales_count">عمليات البيع</string>
+    <string name="rep_qty_sold">اسطوانات مباعة</string>
+    <string name="rep_paid_at_sale">مقبوض عند البيع (%s)</string>
+    <string name="rep_new_debts">ديون جديدة (%s)</string>
+    <string name="rep_payments_in">تسديدات مستلمة (%s)</string>
+    <string name="rep_refills">تعبئات (%s)</string>
+    <string name="rep_refills_sub">اسطوانة معبّأة</string>
+    <string name="rep_ratios">نسب البيع والديون</string>
+    <string name="rep_ratio_cash">نسبة البيع النقدي</string>
+    <string name="rep_ratio_debt">نسبة البيع بالدين</string>
+    <string name="rep_ratio_collection">نسبة التحصيل (نقد + تسديدات)</string>
+    <string name="rep_chart_7">مبيعات آخر 7 أيام</string>
+    <string name="rep_chart_14">مبيعات آخر 14 يومًا</string>
+    <string name="rep_by_area">المبيعات حسب المنطقة</string>
+    <string name="rep_area_detail">مبيعات %1$s • دين %2$s</string>
+    <string name="rep_none_in_period">لا توجد مبيعات في هذه الفترة.</string>
+    <string name="rep_top_customers">أكثر الزبائن شراءً</string>
+    <string name="rep_factories">المعامل</string>
+    <string name="rep_factory_qty">اسطوانات معبّأة في الفترة</string>
+    <string name="rep_factory_cost">تكلفة التعبئة</string>
+    <string name="rep_factory_paid">المدفوع للمعامل</string>
+    <string name="rep_factory_due">إجمالي المستحق للمعامل حاليًا</string>
+    <string name="rep_aging">أعمار الديون</string>
+    <string name="rep_aging_row">%1$s • %2$s</string>
+
+    <!-- الإعدادات -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_subtitle">الأسعار والمخزون والأمان والنسخ الاحتياطي</string>
+    <string name="set_prices">الأسعار الافتراضية</string>
+    <string name="set_sale_price">سعر بيع الاسطوانة</string>
+    <string name="set_refill_cost">سعر التعبئة من المعمل</string>
+    <string name="set_currency">رمز العملة</string>
+    <string name="set_opening">المخزون الافتتاحي</string>
+    <string name="set_opening_hint">عدد الاسطوانات التي كانت معك قبل البدء بالتطبيق.</string>
+    <string name="set_opening_full">اسطوانات ممتلئة</string>
+    <string name="set_opening_empty">اسطوانات فارغة</string>
+    <string name="set_low_stock">تنبيه انخفاض المخزون</string>
+    <string name="set_low_stock_hint">يظهر تنبيه في الرئيسية عندما ينزل عدد الاسطوانات الممتلئة إلى هذا الحد أو أقل.</string>
+    <string name="set_low_stock_field">حدّ التنبيه (اسطوانات ممتلئة)</string>
+    <string name="set_reminder">رسالة التذكير بالدين</string>
+    <string name="set_reminder_hint">تُرسل إلى الزبون عبر واتساب أو الرسائل. يمكنك استعمال: %s</string>
+    <string name="set_reminder_field">نص الرسالة</string>
+    <string name="set_reminder_reset">النص الافتراضي</string>
+    <string name="set_save">حفظ الإعدادات</string>
+    <string name="set_saved">تم حفظ الإعدادات</string>
+    <string name="set_appearance">المظهر</string>
+    <string name="set_theme">السمة</string>
+    <string name="theme_system">حسب الهاتف</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="set_font">حجم الخط</string>
+    <string name="font_small">صغير</string>
+    <string name="font_normal">عادي</string>
+    <string name="font_large">كبير</string>
+    <string name="font_xlarge">كبير جدًا</string>
+    <string name="set_reduce_motion">تقليل الحركة</string>
+    <string name="set_reduce_motion_hint">يوقف الحركات والانتقالات الزائدة.</string>
+    <string name="set_security">الأمان والخصوصية</string>
+    <string name="set_lock">قفل التطبيق</string>
+    <string name="set_lock_hint">رمز من 4 أرقام عند فتح التطبيق، ويُخفى المحتوى في شاشة التطبيقات الأخيرة.</string>
+    <string name="set_lock_change">تغيير الرمز</string>
+    <string name="set_biometric">الفتح بالبصمة</string>
+    <string name="set_biometric_hint">تُستعمل بدلًا من كتابة الرمز.</string>
+    <string name="set_privacy_note">بيانات الديون محفوظة على هذا الهاتف فقط ولا تُرسل لأي مكان.</string>
+    <string name="set_backup">النسخ الاحتياطي</string>
+    <string name="set_backup_hint">بياناتك محفوظة على هذا الهاتف فقط. احفظ نسخة احتياطية بين فترة وأخرى (في Google Drive مثلًا) حتى لا تضيع ديونك إذا تغيّر الهاتف.</string>
+    <string name="set_backup_save">حفظ نسخة</string>
+    <string name="set_backup_restore">استعادة نسخة</string>
+    <string name="set_backup_last">آخر نسخة احتياطية: %s</string>
+    <string name="set_backup_never">لم تُحفظ نسخة بعد</string>
+    <string name="backup_saved">تم حفظ النسخة الاحتياطية</string>
+    <string name="backup_failed">تعذّر حفظ النسخة الاحتياطية</string>
+    <string name="restore_title">استعادة نسخة احتياطية؟</string>
+    <string name="restore_text">سيتم استبدال كل البيانات الحالية بمحتوى الملف. يُنصح بحفظ نسخة من بياناتك الحالية أولًا. هل تريد المتابعة؟</string>
+    <string name="restore_ok">تمت استعادة البيانات بنجاح</string>
+    <string name="restore_invalid">الملف غير صالح</string>
+    <string name="restore_not_abosmra">هذا الملف ليس نسخة احتياطية لتطبيق أبو سمرة</string>
+    <string name="restore_newer">هذه النسخة أحدث من تطبيقك. حدّث التطبيق ثم أعد المحاولة.</string>
+    <string name="restore_corrupt">الملف تالف أو غير مكتمل</string>
+    <string name="set_data">البيانات</string>
+    <string name="set_trash">سلة المحذوفات</string>
+    <string name="set_trash_hint">استرجع ما حذفته بالخطأ خلال 30 يومًا.</string>
+    <string name="set_about">حول التطبيق</string>
+    <string name="about_line">تطبيق حسابات وديون توزيع الغاز • الإصدار %s</string>
+    <string name="set_gallery">معرض الأيقونات والتصميم</string>
+    <string name="set_gallery_hint">كل الأيقونات والألوان والعناصر المستعملة في التطبيق.</string>
+
+    <!-- سلة المحذوفات -->
+    <string name="trash_title">سلة المحذوفات</string>
+    <string name="trash_subtitle">تُحذف العناصر نهائيًا بعد 30 يومًا</string>
+    <string name="trash_empty_title">السلة فارغة</string>
+    <string name="trash_empty_body">العناصر المحذوفة تظهر هنا لمدة 30 يومًا ويمكنك استعادتها.</string>
+    <string name="trash_kind_customer">زبون</string>
+    <string name="trash_kind_factory">معمل</string>
+    <string name="trash_kind_sale">بيع</string>
+    <string name="trash_kind_payment">تسديد</string>
+    <string name="trash_kind_refill">تعبئة</string>
+    <string name="trash_kind_fpay">دفعة لمعمل</string>
+    <string name="trash_deleted_at">حُذف %s</string>
+    <string name="trash_children">مع %s</string>
+    <string name="trash_restored">تمت الاستعادة</string>
+    <string name="trash_purge">حذف نهائي</string>
+    <string name="trash_purge_title">حذف نهائي؟</string>
+    <string name="trash_purge_text">لا يمكن استرجاع هذا العنصر بعد الحذف النهائي.</string>
+    <string name="trash_empty_action">إفراغ السلة</string>
+    <string name="trash_empty_confirm_title">إفراغ السلة؟</string>
+    <string name="trash_empty_confirm_text">سيُحذف كل ما في السلة نهائيًا ولا يمكن استرجاعه.</string>
+
+    <!-- النماذج -->
+    <string name="form_sale_title">بيع جديد</string>
+    <string name="form_sale_edit_title">تعديل عملية بيع</string>
+    <string name="form_sale_save">حفظ البيع</string>
+    <string name="form_payment_title">تسديد من زبون</string>
+    <string name="form_payment_edit_title">تعديل تسديد</string>
+    <string name="form_payment_save">حفظ التسديد</string>
+    <string name="form_refill_title">تعبئة جديدة من معمل</string>
+    <string name="form_refill_edit_title">تعديل تعبئة</string>
+    <string name="form_refill_save">حفظ التعبئة</string>
+    <string name="form_fpay_title">دفعة لمعمل</string>
+    <string name="form_fpay_edit_title">تعديل دفعة لمعمل</string>
+    <string name="form_fpay_save">حفظ الدفعة</string>
+    <string name="form_customer_new">زبون جديد</string>
+    <string name="form_customer_edit">تعديل بيانات الزبون</string>
+    <string name="form_factory_new">معمل جديد</string>
+    <string name="form_factory_edit">تعديل بيانات المعمل</string>
+
+    <string name="field_customer">الزبون</string>
+    <string name="field_factory">المعمل</string>
+    <string name="field_customer_name">اسم الزبون</string>
+    <string name="field_factory_name">اسم المعمل (مثال: معمل الرحمة)</string>
+    <string name="field_phone">رقم الهاتف</string>
+    <string name="field_area">المنطقة / القرية</string>
+    <string name="field_notes">ملاحظات</string>
+    <string name="field_note">ملاحظة (اختياري)</string>
+    <string name="field_opening_debt">دين سابق (إن وجد)</string>
+    <string name="field_opening_due">مستحق سابق للمعمل (إن وجد)</string>
+    <string name="field_custom_price">سعر خاص لهذا الزبون (اختياري)</string>
+    <string name="hint_custom_price">إن تركته فارغًا يُستعمل السعر الافتراضي.</string>
+    <string name="field_qty_sold">عدد الاسطوانات</string>
+    <string name="field_sale_price">سعر الاسطوانة</string>
+    <string name="field_empty_received">فارغات مستلمة من الزبون</string>
+    <string name="field_total">المجموع</string>
+    <string name="field_paid">المبلغ المدفوع الآن</string>
+    <string name="field_amount_received">المبلغ المقبوض</string>
+    <string name="field_amount_paid">المبلغ المدفوع</string>
+    <string name="field_refill_qty">عدد الاسطوانات المعبّأة</string>
+    <string name="field_refill_cost">سعر التعبئة للاسطوانة</string>
+
+    <string name="pay_method">طريقة الدفع</string>
+    <string name="pay_method_factory">طريقة الدفع للمعمل</string>
+    <string name="pay_full">نقدًا بالكامل</string>
+    <string name="pay_half">نصف المبلغ</string>
+    <string name="pay_credit">آجل (دين)</string>
+    <string name="chip_pay_all_debt">تسديد كامل الدين</string>
+    <string name="chip_pay_all_due">دفع كامل المستحق</string>
+
+    <string name="summary_recorded_debt">يُسجَّل دينًا على الزبون</string>
+    <string name="summary_status">الحالة</string>
+    <string name="summary_paid_full">مدفوع بالكامل</string>
+    <string name="summary_current_debt">الدين الحالي</string>
+    <string name="summary_left_after">المتبقي بعد التسديد</string>
+    <string name="summary_credit_after">زيادة (رصيد للزبون)</string>
+    <string name="summary_refill_total">تكلفة التعبئة</string>
+    <string name="summary_factory_debt">يُسجَّل دينًا للمعمل</string>
+    <string name="summary_factory_due">المستحق للمعمل</string>
+    <string name="summary_due_after">المتبقي للمعمل بعد الدفع</string>
+    <string name="summary_credit_factory_after">زيادة (رصيد لك عند المعمل)</string>
+
+    <string name="warn_customer_has_debt">على هذا الزبون دين سابق: %1$s %2$s</string>
+    <string name="warn_low_stock">تنبيه: المخزون الممتلئ الحالي %s فقط. تأكد من الكمية أو أضف تعبئة.</string>
+    <string name="warn_low_empty">تنبيه: عندك %s فارغة فقط حسب السجل.</string>
+
+    <string name="date_sale">تاريخ البيع</string>
+    <string name="date_payment">تاريخ التسديد</string>
+    <string name="date_refill">تاريخ التعبئة</string>
+    <string name="date_fpay">تاريخ الدفع</string>
+
+    <string name="pick_customer">اختر الزبون</string>
+    <string name="pick_factory">اختر المعمل</string>
+    <string name="pick_new_customer">زبون جديد</string>
+    <string name="pick_new_factory">معمل جديد</string>
+
+    <!-- نتائج العمليات (رسائل سفلية) -->
+    <string name="saved_sale">تم حفظ البيع</string>
+    <string name="saved_payment">تم حفظ التسديد</string>
+    <string name="saved_refill">تم حفظ التعبئة</string>
+    <string name="saved_fpay">تم حفظ الدفعة</string>
+    <string name="saved_customer">تم حفظ الزبون</string>
+    <string name="saved_factory">تم حفظ المعمل</string>
+
+    <!-- إقفال اليوم -->
+    <string name="day_title">ملخص اليوم</string>
+    <string name="day_date">%s</string>
+    <string name="day_empty_title">لا توجد عمليات اليوم</string>
+    <string name="day_empty_body">سجّل بيعًا أو تسديدًا وسيظهر ملخصه هنا.</string>
+    <string name="day_sales">المبيعات</string>
+    <string name="day_sales_value">%1$s • %2$s</string>
+    <string name="day_revenue">قيمة المبيعات</string>
+    <string name="day_cash_at_sale">المقبوض عند البيع</string>
+    <string name="day_payments_in">التسديدات المستلمة</string>
+    <string name="day_collected">إجمالي المقبوض</string>
+    <string name="day_new_debt">ديون جديدة</string>
+    <string name="day_refills">التعبئات</string>
+    <string name="day_refill_cost">تكلفة التعبئات</string>
+    <string name="day_paid_factories">المدفوع للمعامل</string>
+    <string name="day_net_cash">صافي النقد في اليد</string>
+    <string name="day_close_action">تم إقفال اليوم</string>
+    <string name="day_closed_toast">تم إقفال اليوم</string>
+    <string name="day_share_title">ملخص يوم %s</string>
+    <string name="day_share_text">ملخص يوم %1$s\nالمبيعات: %2$s\nقيمة المبيعات: %3$s\nالمقبوض: %4$s\nديون جديدة: %5$s\nالمدفوع للمعامل: %6$s\nصافي النقد: %7$s</string>
+
+    <!-- التذكير بالدين -->
+    <string name="reminder_title">تذكير بالدين</string>
+    <string name="reminder_to">إلى %s</string>
+    <string name="reminder_debt_now">الدين الحالي: %s</string>
+    <string name="reminder_message">نص الرسالة</string>
+    <string name="reminder_whatsapp">واتساب</string>
+    <string name="reminder_sms">رسالة نصية</string>
+    <string name="reminder_no_phone">أضف رقم هاتف للزبون أولًا</string>
+    <string name="reminder_bad_number">رقم الهاتف غير صالح لواتساب. الصيغة المقبولة: 07701234567</string>
+    <string name="reminder_no_app">تعذّر فتح التطبيق على هذا الهاتف</string>
+    <string name="reminder_no_debt">لا يوجد دين على هذا الزبون</string>
+    <string name="reminder_default_template">السلام عليكم {الاسم}، نذكّرك بأن عليك مبلغ {المبلغ} {العملة} لأبو سمرة لتوزيع الغاز. نرجو التسديد في أقرب وقت. شكرًا لك.</string>
+
+    <!-- كشف الحساب (مشاركة) -->
+    <string name="statement_title">كشف حساب: %s</string>
+    <string name="statement_share_title">مشاركة كشف الحساب</string>
+    <string name="statement_date">التاريخ: %s</string>
+    <string name="statement_settled">الحالة: لا يوجد دين، الحساب مسدّد.</string>
+    <string name="statement_debt">الدين الحالي: %s</string>
+    <string name="statement_credit">رصيد للزبون: %s</string>
+    <string name="statement_recent">آخر العمليات:</string>
+    <string name="statement_footer">أبو سمرة لتوزيع الغاز</string>
+    <string name="statement_header">كشف حساب</string>
+    <string name="statement_col_date">التاريخ</string>
+    <string name="statement_col_op">العملية</string>
+    <string name="statement_col_amount">المبلغ</string>
+    <string name="statement_col_balance">الرصيد</string>
+    <string name="statement_as_image">صورة</string>
+    <string name="statement_as_pdf">PDF</string>
+    <string name="statement_as_text">نص</string>
+    <string name="statement_preparing">جارٍ تجهيز الكشف…</string>
+    <string name="statement_failed">تعذّر تجهيز الكشف</string>
+    <string name="statement_more_rows">ويوجد %s عمليات أقدم لم تُعرض</string>
+    <string name="statement_page">صفحة %1$s من %2$s</string>
+
+    <!-- الترحيب -->
+    <string name="onb_welcome_title">أهلًا بك في أبو سمرة</string>
+    <string name="onb_welcome_body">سجّل مبيعات الغاز والديون والتعبئة من المعامل بسهولة. كل بياناتك تبقى على هاتفك ولا تُرسل لأي مكان.</string>
+    <string name="onb_prices_title">أسعارك ومخزونك</string>
+    <string name="onb_prices_body">أدخل أسعارك وعدد الاسطوانات التي عندك الآن. يمكنك تغييرها لاحقًا من الإعدادات.</string>
+    <string name="onb_backup_title">احفظ نسخة احتياطية</string>
+    <string name="onb_backup_body">احفظ نسخة من بياناتك بين فترة وأخرى (في Google Drive مثلًا) حتى لا تضيع ديونك إذا تغيّر الهاتف.</string>
+
+    <!-- القفل -->
+    <string name="lock_title">التطبيق مقفل</string>
+    <string name="lock_enter">أدخل رمز القفل</string>
+    <string name="lock_wrong">الرمز غير صحيح</string>
+    <string name="lock_use_biometric">استخدم البصمة</string>
+    <string name="lock_biometric_title">فتح أبو سمرة</string>
+    <string name="lock_biometric_subtitle">ضع إصبعك على المستشعر</string>
+    <string name="lock_biometric_cancel">استخدام الرمز</string>
+    <string name="lock_setup_title">اختر رمز القفل</string>
+    <string name="lock_setup_enter">اكتب رمزًا من 4 أرقام</string>
+    <string name="lock_setup_confirm">أعد كتابة الرمز للتأكيد</string>
+    <string name="lock_setup_mismatch">الرمزان غير متطابقين، حاول من جديد</string>
+    <string name="lock_setup_warning">إن نسيت الرمز فلا يمكن استرجاعه إلا بإعادة تثبيت التطبيق واستعادة نسخة احتياطية. احفظ نسخة قبل التفعيل.</string>
+    <string name="lock_setup_done">تم تفعيل القفل</string>
+    <string name="lock_disable_title">إيقاف القفل؟</string>
+    <string name="lock_disable_text">لن يُطلب الرمز عند فتح التطبيق بعد الآن.</string>
+    <string name="lock_disable_confirm">إيقاف</string>
+    <string name="lock_disabled_toast">تم إيقاف القفل</string>
+
+    <!-- معرض التصميم -->
+    <string name="gallery_title">معرض التصميم</string>
+    <string name="gallery_subtitle">الأيقونات والألوان والعناصر</string>
+    <string name="gallery_icons">الأيقونات (%s)</string>
+    <string name="gallery_illustrations">الرسوم التوضيحية</string>
+    <string name="gallery_colors">الألوان</string>
+    <string name="gallery_buttons">الأزرار</string>
+    <string name="gallery_components">عناصر الواجهة</string>
+    <string name="gallery_cylinders">الاسطوانات المتحركة</string>
+    <string name="gallery_toggle_dark">عرض داكن</string>
+    <string name="color_primary">الأزرق الأساسي</string>
+    <string name="color_flame">البرتقالي (اللهب)</string>
+    <string name="color_success">النجاح</string>
+    <string name="color_danger">الدين / الخطر</string>
+    <string name="color_warning">التنبيه</string>
+    <string name="color_info">المعلومات</string>
+    <string name="btn_sample_primary">أساسي</string>
+    <string name="btn_sample_flame">بيع</string>
+    <string name="btn_sample_tonal">ثانوي</string>
+    <string name="btn_sample_outline">إطار</string>
+    <string name="btn_sample_ghost">نصي</string>
+    <string name="btn_sample_danger">حذف</string>
+    <string name="sample_chip_a">الكل</string>
+    <string name="sample_chip_b">مديونون</string>
+    <string name="sample_banner">هذا مثال على رسالة تنبيه.</string>
+    <string name="sample_empty_title">لا توجد بيانات</string>
+    <string name="sample_empty_body">هكذا تبدو الشاشة الفارغة.</string>
+
+    <!-- الاختصارات -->
+    <string name="shortcut_sale_short">بيع</string>
+    <string name="shortcut_sale_long">تسجيل عملية بيع</string>
+    <string name="shortcut_payment_short">تسديد</string>
+    <string name="shortcut_payment_long">تسجيل تسديد من زبون</string>
+    <string name="shortcut_refill_short">تعبئة</string>
+    <string name="shortcut_refill_long">تسجيل تعبئة من معمل</string>
+    <string name="shortcut_customer_short">زبون جديد</string>
+    <string name="shortcut_customer_long">إضافة زبون جديد</string>
+
+    <!-- مسح الشاشة (للقارئات) -->
+    <string name="loading">جارٍ التحميل…</string>
 </resources>
