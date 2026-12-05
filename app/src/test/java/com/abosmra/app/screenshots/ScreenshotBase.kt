@@ -150,7 +150,7 @@ abstract class ScreenshotBase {
     }
 
     protected fun settings() = shoot("settings") {
-        WithTabs("settings") { SettingsScreen(state, vm, ui, {}, {}) }
+        WithTabs("settings") { SettingsScreen(state, vm, ui, FakeUpdateController(), {}, {}) }
     }
 
     protected fun gallery() = shoot("gallery") { GalleryScreen {} }

@@ -42,6 +42,7 @@ import com.abosmra.app.data.Settings
 import com.abosmra.app.data.ThemeMode
 import com.abosmra.app.data.UiPrefs
 import com.abosmra.app.domain.AppState
+import com.abosmra.app.domain.DAY_MS
 import com.abosmra.app.domain.ReminderFields
 import com.abosmra.app.domain.fmtDate
 import com.abosmra.app.ui.components.AboButton
@@ -70,6 +71,7 @@ import com.abosmra.app.ui.items
 import com.abosmra.app.ui.res
 import com.abosmra.app.ui.theme.Abo
 import com.abosmra.app.ui.theme.AboShapes
+import com.abosmra.app.update.UpdateController
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -84,6 +86,7 @@ fun SettingsScreen(
     state: AppState,
     vm: AppViewModel,
     ui: UiPrefs,
+    update: UpdateController,
     onOpenTrash: () -> Unit,
     onOpenGallery: () -> Unit,
 ) {
@@ -135,6 +138,10 @@ fun SettingsScreen(
     }
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
         if (uri != null) pendingImport = uri
+    }
+    val saveBackup = {
+        val stamp = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+        exportLauncher.launch("${ctx.getString(R.string.backup_file_prefix)}-$stamp.json")
     }
 
     pendingImport?.let { uri ->
@@ -317,11 +324,7 @@ fun SettingsScreen(
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         AboButton(
-                            stringResource(R.string.set_backup_save),
-                            {
-                                val stamp = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
-                                exportLauncher.launch("${ctx.getString(R.string.backup_file_prefix)}-$stamp.json")
-                            },
+                            stringResource(R.string.set_backup_save), saveBackup,
                             Modifier.weight(1f), kind = ButtonKind.Primary, size = ButtonSize.Medium, icon = AboIcons.Export,
                         )
                         AboButton(
@@ -343,6 +346,14 @@ fun SettingsScreen(
                     onOpenTrash,
                 )
             }
+
+            // ------------------------------------------------ تحديث التطبيق
+            SectionHeader(stringResource(R.string.upd_section))
+            UpdateSection(
+                update,
+                showBackupTip = ui.lastBackupAt == 0L || System.currentTimeMillis() - ui.lastBackupAt > DAY_MS,
+                onBackup = saveBackup,
+            )
 
             // ------------------------------------------------ حول
             SectionHeader(stringResource(R.string.set_about))

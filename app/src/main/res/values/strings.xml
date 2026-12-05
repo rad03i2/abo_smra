@@ -343,6 +343,48 @@
     <string name="set_gallery">معرض الأيقونات والتصميم</string>
     <string name="set_gallery_hint">كل الأيقونات والألوان والعناصر المستعملة في التطبيق.</string>
 
+    <!-- تحديث التطبيق (يتصل بالإنترنت عند ضغط الزر فقط) -->
+    <string name="upd_section">تحديث التطبيق</string>
+    <string name="upd_idle_title">الإصدار الحالي %s</string>
+    <string name="upd_idle_hint">ابحث عن إصدار أحدث، ثم نزّله وثبّته فوق هذا الإصدار وتبقى بياناتك كما هي.</string>
+    <string name="upd_check">التحقق من وجود تحديث</string>
+    <string name="upd_checking_title">جارٍ التحقق من التحديثات…</string>
+    <string name="upd_checking_hint">نبحث عن أحدث إصدار منشور.</string>
+    <string name="upd_latest_title">أنت تستخدم أحدث إصدار</string>
+    <string name="upd_latest_hint">الإصدار %s هو آخر إصدار منشور.</string>
+    <string name="upd_check_again">تحقق مرة أخرى</string>
+    <string name="upd_available_title">إصدار جديد متوفر: %s</string>
+    <string name="upd_available_hint">إصدارك الحالي %1$s</string>
+    <string name="upd_available_hint_size">إصدارك الحالي %1$s\nحجم الملف %2$s ميغابايت</string>
+    <string name="upd_notes_title">ما الجديد</string>
+    <string name="upd_download">تنزيل التحديث</string>
+    <string name="upd_downloading_title">جارٍ تنزيل الإصدار %s</string>
+    <string name="upd_progress">%1$s من %2$s ميغابايت</string>
+    <string name="upd_progress_unknown">%s ميغابايت</string>
+    <string name="upd_progress_a11y">تقدّم التنزيل</string>
+    <string name="upd_keep_open">اترك التطبيق مفتوحًا حتى يكتمل التنزيل.</string>
+    <string name="upd_cancel">إلغاء</string>
+    <string name="upd_ready_title">الإصدار %s جاهز للتثبيت</string>
+    <string name="upd_ready_hint">تم تنزيل الملف والتحقق منه. ستظهر شاشة تأكيد من النظام، وتبقى بياناتك كما هي.</string>
+    <string name="upd_install">تثبيت الآن</string>
+    <string name="upd_allow_text">لتثبيت التحديث اسمح لتطبيق أبو سمرة بتثبيت التطبيقات من إعدادات الهاتف (مرة واحدة فقط)، ثم ارجع إلى هنا.</string>
+    <string name="upd_allow_open">فتح إعدادات السماح</string>
+    <string name="upd_install_failed">تعذّر فتح شاشة التثبيت</string>
+    <string name="upd_settings_failed">تعذّر فتح إعدادات الهاتف</string>
+    <string name="upd_failed_title">تعذّر التحديث</string>
+    <string name="upd_retry">إعادة المحاولة</string>
+    <string name="upd_err_network">لا يوجد اتصال بالإنترنت أو انقطع الاتصال. تأكد من الشبكة ثم أعد المحاولة.</string>
+    <string name="upd_err_server">خدمة التحديث لا تستجيب الآن. جرّب بعد قليل.</string>
+    <string name="upd_err_none">لا يوجد إصدار منشور جاهز للتنزيل حاليًا.</string>
+    <string name="upd_err_file">الملف الذي نزل غير سليم (ناقص أو تالف). أعد التنزيل.</string>
+    <string name="upd_err_wrong">الملف لا يطابق هذا التطبيق (توقيع أو رقم إصدار مختلف) ولم يُثبَّت شيء.</string>
+    <string name="upd_err_storage">لا توجد مساحة كافية على الهاتف لتنزيل التحديث.</string>
+    <string name="upd_err_blocked">رُفض رابط التنزيل لأنه ليس من المصدر الرسمي.</string>
+    <string name="upd_err_unknown">حدث خطأ غير متوقع. أعد المحاولة.</string>
+    <string name="upd_backup_tip">قبل التحديث يُفضَّل حفظ نسخة احتياطية من بياناتك.</string>
+    <string name="upd_backup_action">حفظ نسخة</string>
+    <string name="upd_privacy">يتصل بالإنترنت عند ضغط الزر فقط، ولا يُرسل أي شيء من بياناتك.</string>
+
     <!-- سلة المحذوفات -->
     <string name="trash_title">سلة المحذوفات</string>
     <string name="trash_subtitle">تُحذف العناصر نهائيًا بعد 30 يومًا</string>

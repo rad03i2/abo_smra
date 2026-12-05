@@ -35,6 +35,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -67,6 +68,7 @@ import com.abosmra.app.ui.screens.SettingsScreen
 import com.abosmra.app.ui.screens.TrashScreen
 import com.abosmra.app.ui.theme.Abo
 import com.abosmra.app.ui.theme.AboMotion
+import com.abosmra.app.update.UpdateViewModel
 
 /** إجراءات الاختصارات (الضغط المطوّل على أيقونة التطبيق) */
 object ShortcutActions {
@@ -114,6 +116,8 @@ private fun MainShell(vm: AppViewModel, pendingAction: String?, onActionHandled:
     val c = Abo.colors
     val state by vm.state.collectAsStateWithLifecycle()
     val ui by vm.ui.collectAsStateWithLifecycle()
+    // محرّك التحديث على مستوى النشاط: لا يضيع التنزيل عند التنقل بين الشاشات
+    val update: UpdateViewModel = viewModel()
     val nav = rememberNavController()
     val backStack by nav.currentBackStackEntryAsState()
     val route = backStack?.destination?.route
@@ -219,7 +223,7 @@ private fun MainShell(vm: AppViewModel, pendingAction: String?, onActionHandled:
                 composable("factories") { FactoriesScreen(state, vm) { nav.navigate("factory/$it") } }
                 composable("reports") { ReportsScreen(state) { nav.navigate("customer/$it") } }
                 composable("settings") {
-                    SettingsScreen(state, vm, ui, onOpenTrash = { nav.navigate("trash") }, onOpenGallery = { nav.navigate("gallery") })
+                    SettingsScreen(state, vm, ui, update, onOpenTrash = { nav.navigate("trash") }, onOpenGallery = { nav.navigate("gallery") })
                 }
                 composable("customer/{id}", arguments = listOf(navArgument("id") { type = NavType.LongType })) { entry ->
                     CustomerDetailScreen(entry.arguments?.getLong("id") ?: 0L, state, vm) { nav.popBackStack() }

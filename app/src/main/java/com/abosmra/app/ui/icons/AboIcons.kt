@@ -826,6 +826,24 @@ object AboIcons {
         )
     )
 
+    val Update = AboIcon(
+        name = "update",
+        label = "تحديث",
+        group = "الإجراءات",
+        viewport = 24f,
+        stroke = 1.8f,
+        autoMirror = false,
+        layers = listOf(
+            L(Soft, "M4 12a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z"),
+            L(Stroke, "M4.5 9.3A8 8 0 0 1 19.5 9.3"),
+            L(Stroke, "M21.2 5.7L19.5 9.3L15.9 7.6"),
+            L(Stroke, "M19.5 14.7A8 8 0 0 1 4.5 14.7"),
+            L(Stroke, "M2.8 18.3L4.5 14.7L8.1 16.4"),
+            L(AccentStroke, "M12 8.2L12 15"),
+            L(AccentStroke, "M9.2 12.6L12 15.4L14.8 12.6"),
+        )
+    )
+
     val Lock = AboIcon(
         name = "lock",
         label = "قفل",
@@ -1343,6 +1361,7 @@ object AboIcons {
         Import,
         Backup,
         Restore,
+        Update,
         Lock,
         Fingerprint,
         Settings,
