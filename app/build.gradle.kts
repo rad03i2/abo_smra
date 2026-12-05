@@ -63,8 +63,9 @@ android {
     }
 
     sourceSets {
-        // مخططات Room تُستعمل في اختبار الترحيل
-        getByName("test").assets.srcDir("$projectDir/schemas")
+        // مخططات Room تُستعمل في اختبار الترحيل. اختبارات Robolectric تقرأ أصول النسخة debug فقط،
+        // ولذلك تُضاف هنا (نسخة الإصدار النهائية لا تحتويها).
+        getByName("debug").assets.srcDir("$projectDir/schemas")
     }
 
     testOptions {
@@ -80,7 +81,8 @@ android {
     lint {
         abortOnError = true
         checkReleaseBuilds = true
-        disable += setOf("MissingTranslation", "GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion", "OldTargetApi")
+        // ObsoleteSdkInt: مجلد الأيقونة التكيفية mipmap-anydpi-v26 هو الشكل الرسمي الذي لا يعمل بدونه الربط مع aapt2
+        disable += setOf("MissingTranslation", "GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion", "OldTargetApi", "ObsoleteSdkInt")
     }
 
     packaging {

@@ -41,6 +41,7 @@ import com.abosmra.app.share.StatementData
 import com.abosmra.app.share.StatementRenderer
 import com.abosmra.app.share.Statements
 import com.abosmra.app.ui.components.AboButton
+import com.abosmra.app.ui.components.QuickAction
 import com.abosmra.app.ui.components.AboCard
 import com.abosmra.app.ui.components.AboDivider
 import com.abosmra.app.ui.components.AboField
@@ -268,23 +269,20 @@ fun StatementSheet(state: AppState, customerId: Long, onClose: () -> Unit) {
         }
         error?.let { InlineBanner(it, Tone.Warning, AboIcons.Warning) }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            AboButton(
-                stringResource(R.string.statement_as_image),
+            QuickAction(
+                AboIcons.Image, stringResource(R.string.statement_as_image), Tone.Flame,
                 { share("png", "image/png") { StatementRenderer.writePng(ctx, data) } },
-                Modifier.weight(1f), kind = ButtonKind.Flame, icon = AboIcons.Image, size = ButtonSize.Medium,
-                loading = busy == "png", enabled = busy == null,
+                Modifier.weight(1f), enabled = busy == null, loading = busy == "png",
             )
-            AboButton(
-                stringResource(R.string.statement_as_pdf),
+            QuickAction(
+                AboIcons.Document, stringResource(R.string.statement_as_pdf), Tone.Primary,
                 { share("pdf", "application/pdf") { StatementRenderer.writePdf(ctx, data) } },
-                Modifier.weight(1f), kind = ButtonKind.Primary, icon = AboIcons.Document, size = ButtonSize.Medium,
-                loading = busy == "pdf", enabled = busy == null,
+                Modifier.weight(1f), enabled = busy == null, loading = busy == "pdf",
             )
-            AboButton(
-                stringResource(R.string.statement_as_text),
+            QuickAction(
+                AboIcons.Note, stringResource(R.string.statement_as_text), Tone.Neutral,
                 { Contact.shareText(ctx, title, data.plainText) },
-                Modifier.weight(1f), kind = ButtonKind.Tonal, icon = AboIcons.Note, size = ButtonSize.Medium,
-                enabled = busy == null,
+                Modifier.weight(1f), enabled = busy == null,
             )
         }
     }

@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -46,6 +47,7 @@ import com.abosmra.app.ui.components.ButtonSize
 import com.abosmra.app.ui.components.CylinderGauge
 import com.abosmra.app.ui.components.DailyBars
 import com.abosmra.app.ui.components.EmptyState
+import com.abosmra.app.ui.components.FitText
 import com.abosmra.app.ui.components.InlineBanner
 import com.abosmra.app.ui.components.QuickAction
 import com.abosmra.app.ui.components.ScreenHeader
@@ -117,7 +119,7 @@ fun HomeScreen(
                     VDivider(Modifier.padding(vertical = 2.dp))
                     MiniStat(stringResource(R.string.home_factory_debts), money(state.totalFactoryDebt, cur), Modifier.weight(1.5f))
                     VDivider(Modifier.padding(vertical = 2.dp))
-                    MiniStat(stringResource(R.string.home_debt_ratio), "⁦${(state.debtRatio * 100).toInt()}%⁩", Modifier.weight(0.9f))
+                    MiniStat(stringResource(R.string.home_debt_ratio), "\u2066${(state.debtRatio * 100).toInt()}%\u2069", Modifier.weight(0.9f))
                 }
             }
         }
@@ -291,9 +293,10 @@ fun HomeScreen(
 @Composable
 private fun MiniStat(label: String, value: String, modifier: Modifier = Modifier) {
     val c = Abo.colors
-    Column(modifier.padding(horizontal = 10.dp)) {
-        Text(label, style = Abo.type.labelSmall, color = c.onHeroMid, maxLines = 1)
-        Text(value, style = Abo.type.amount, color = c.onHero, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    // التسمية قد تلتف على سطرين مع الخط الكبير؛ والمبلغ لا يُقطع أبدًا بل يصغّر خطه ليتّسع
+    Column(modifier.fillMaxHeight().padding(horizontal = 10.dp), verticalArrangement = Arrangement.SpaceBetween) {
+        Text(label, style = Abo.type.labelSmall, color = c.onHeroMid, maxLines = 2)
+        FitText(value, Abo.type.amount, color = c.onHero)
     }
 }
 

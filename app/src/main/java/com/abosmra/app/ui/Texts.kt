@@ -42,25 +42,27 @@ object LedgerText {
 
     fun detail(r: Resources, e: LedgerEntry, isFactory: Boolean): String {
         val join = { a: String, b: String -> r.getString(R.string.entry_join, a, b) }
+        // مسافة غير قابلة للكسر داخل كل جزء: يلتفّ السطر عند الفواصل فقط ولا يُقطَّع «فارغ مستلم 6»
+        val nb = { t: String -> t.replace(' ', '\u00A0') }
         return when (e.kind) {
             EntryKind.OPENING -> r.getString(
                 if (isFactory) R.string.entry_opening_factory_detail else R.string.entry_opening_customer_detail
             )
             EntryKind.SALE -> {
                 val parts = mutableListOf(
-                    r.getString(R.string.entry_price, e.unitPrice.fmt()),
-                    r.getString(R.string.entry_total, e.total.fmt()),
-                    if (e.total - e.paid > 0.5) r.getString(R.string.entry_paid, e.paid.fmt()) else r.getString(R.string.entry_paid_full),
+                    nb(r.getString(R.string.entry_price, e.unitPrice.fmt())),
+                    nb(r.getString(R.string.entry_total, e.total.fmt())),
+                    nb(if (e.total - e.paid > 0.5) r.getString(R.string.entry_paid, e.paid.fmt()) else r.getString(R.string.entry_paid_full)),
                 )
-                if (e.emptyReturned > 0) parts += r.getString(R.string.entry_empty_received, e.emptyReturned.fmt())
+                if (e.emptyReturned > 0) parts += nb(r.getString(R.string.entry_empty_received, e.emptyReturned.fmt()))
                 if (e.note.isNotBlank()) parts += e.note
                 parts.reduce(join)
             }
             EntryKind.REFILL -> {
                 val parts = mutableListOf(
-                    r.getString(R.string.entry_price, e.unitPrice.fmt()),
-                    r.getString(R.string.entry_cost, e.total.fmt()),
-                    if (e.total - e.paid > 0.5) r.getString(R.string.entry_paid, e.paid.fmt()) else r.getString(R.string.entry_paid_full),
+                    nb(r.getString(R.string.entry_price, e.unitPrice.fmt())),
+                    nb(r.getString(R.string.entry_cost, e.total.fmt())),
+                    nb(if (e.total - e.paid > 0.5) r.getString(R.string.entry_paid, e.paid.fmt()) else r.getString(R.string.entry_paid_full)),
                 )
                 if (e.note.isNotBlank()) parts += e.note
                 parts.reduce(join)

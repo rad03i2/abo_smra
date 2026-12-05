@@ -406,12 +406,13 @@ fun Stepper(
             contentAlignment = Alignment.Center,
             label = "stepper",
         ) { v ->
+            // بدون fillMaxWidth: وإلا أخذ الرقم كل العرض المتبقي وانضغط النص (العنوان) إلى عرض صفر
             Text(
-                "⁦${v.fmt()}⁩",
-                Modifier.fillMaxWidth(),
+                "\u2066${v.fmt()}\u2069",
                 style = Abo.type.amountLarge,
                 color = c.navy,
                 textAlign = TextAlign.Center,
+                maxLines = 1,
             )
         }
         RepeatButton(AboIcons.Add, stringResource(R.string.cd_increase), primary = true, enabled = value < max) {
@@ -441,6 +442,29 @@ fun SelectChip(text: String, selected: Boolean, onClick: () -> Unit, modifier: M
     ) {
         if (icon != null) Glyph(icon, null, size = 18.dp, tint = fg)
         Text(text, style = Abo.type.label, color = fg, maxLines = 1)
+    }
+}
+
+/** شريحة تفتح قائمة خيارات (ترتيب، منطقة…): نص الخيار الحالي مع سهم */
+@Composable
+fun MenuChip(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: AboIcon? = null, active: Boolean = false) {
+    val c = Abo.colors
+    val bg = if (active) c.primarySoft else c.surface
+    val fg = if (active) c.onPrimarySoft else c.inkMid
+    Row(
+        modifier
+            .heightIn(min = 40.dp)
+            .clip(AboShapes.pill)
+            .background(bg)
+            .border(1.dp, if (active) c.primary.copy(alpha = 0.35f) else c.outlineStrong, AboShapes.pill)
+            .bounceClick(role = Role.Button, scaleDown = 0.96f, onClick = onClick)
+            .padding(start = 14.dp, end = 10.dp, top = 8.dp, bottom = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        if (icon != null) Glyph(icon, null, size = 18.dp, tint = fg)
+        Text(text, Modifier.widthIn(max = 200.dp), style = Abo.type.label, color = fg, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+        Glyph(AboIcons.ChevronDown, null, size = 18.dp, tint = fg)
     }
 }
 

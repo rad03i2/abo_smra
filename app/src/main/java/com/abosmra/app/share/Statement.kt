@@ -72,7 +72,7 @@ object Statements {
             }
         )
         val balanceText = if (settled) res.getString(R.string.balance_settled) else money(abs(s.debt), cur)
-        val subtitle = listOf(s.customer.area, s.customer.phone).filter { it.isNotBlank() }.joinToString(" • ")
+        val subtitle = listOf(s.customer.area, s.customer.phone).filter { it.isNotBlank() }.joinToString(" •\u00A0")
 
         return StatementData(
             customerName = s.customer.name,

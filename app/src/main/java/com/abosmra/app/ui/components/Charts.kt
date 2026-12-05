@@ -73,7 +73,7 @@ fun DailyBars(
                     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Bottom) {
                         if (qty > 0) {
                             Text(
-                                "⁦${qty.fmt()}⁩",
+                                "\u2066${qty.fmt()}\u2069",
                                 style = Abo.type.labelSmall,
                                 color = if (today) c.flameText else c.inkMid,
                                 maxLines = 1,
@@ -114,7 +114,7 @@ fun RatioBar(label: String, ratio: Double, tone: Tone, modifier: Modifier = Modi
         if (reduce) tween(0) else tween(AboMotion.COUNTER, easing = AboMotion.EmphasizedDecelerate),
         label = "ratio",
     )
-    val percent = "⁦${(ratio * 100).roundToInt()}%⁩"
+    val percent = "\u2066${(ratio * 100).roundToInt()}%\u2069"
     Column(modifier.fillMaxWidth().semantics { contentDescription = "$label $percent" }, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(label, Modifier.weight(1f), style = Abo.type.bodySmall, color = c.inkMid)
@@ -173,7 +173,7 @@ fun CylinderGauge(
                     drawAboIcon(icon, tint = c.iconMain, accent = c.iconAccent, softAlpha = 0.0f, accentSoftAlpha = 0.0f)
                 }
         )
-        Text("⁦${number.fmt()}⁩", style = Abo.type.amountLarge, color = c.ink)
+        Text("\u2066${number.fmt()}\u2069", style = Abo.type.amountLarge, color = c.ink)
         Text(label, style = Abo.type.bodySmall, color = c.inkMid, textAlign = TextAlign.Center, maxLines = 1)
     }
 }

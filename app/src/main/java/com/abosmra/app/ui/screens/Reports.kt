@@ -65,7 +65,7 @@ fun ReportsScreen(state: AppState, onOpenCustomer: (Long) -> Unit) {
     val range = ReportRange.entries[rangeIdx]
     val cur = state.settings.currency
     val rep = remember(state, range) { buildReport(state, range) }
-    val pct = { v: Double -> "⁦${(v * 100).toInt()}%⁩" }
+    val pct = { v: Double -> "\u2066${(v * 100).toInt()}%\u2069" }
 
     Column(Modifier.fillMaxSize().background(c.page).verticalScroll(rememberScrollState())) {
         ScreenHeader(
@@ -168,7 +168,7 @@ fun ReportsScreen(state: AppState, onOpenCustomer: (Long) -> Unit) {
                                 Modifier.size(32.dp).clip(CircleShape).background(if (i == 0) c.flameSoft else c.surfaceAlt),
                                 contentAlignment = Alignment.Center,
                             ) {
-                                Text("⁦${(i + 1)}⁩", style = Abo.type.label, color = if (i == 0) c.flameText else c.inkMid)
+                                Text("\u2066${(i + 1)}\u2069", style = Abo.type.label, color = if (i == 0) c.flameText else c.inkMid)
                             }
                             Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
                                 Text(

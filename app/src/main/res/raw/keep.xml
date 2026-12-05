@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- موارد تُبقى عمدًا حتى لو لم يستعملها الكود الآن (أيقونة الإشعار جزء من مكتبة الأيقونات) -->
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_stat_notify" />

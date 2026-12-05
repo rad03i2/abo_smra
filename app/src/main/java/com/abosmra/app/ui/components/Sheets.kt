@@ -1,5 +1,7 @@
 package com.abosmra.app.ui.components
 
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -146,6 +148,47 @@ fun InfoSheet(
                     .padding(bottom = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) { content(controller) }
+        }
+    }
+}
+
+/** قائمة خيارات في صفحة سفلية: اختيار واحد مع علامة على الخيار الحالي */
+@Composable
+fun OptionSheet(
+    title: String,
+    options: List<String>,
+    selected: Int,
+    onSelect: (Int) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val c = Abo.colors
+    InfoSheet(title = title, onDismiss = onDismiss) { ctl ->
+        Column(
+            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            options.forEachIndexed { i, label ->
+                val on = i == selected
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(AboShapes.md)
+                        .background(if (on) c.primarySoft else androidx.compose.ui.graphics.Color.Transparent)
+                        .bounceClick(role = androidx.compose.ui.semantics.Role.RadioButton, scaleDown = 0.98f) {
+                            onSelect(i)
+                            ctl.close()
+                        }
+                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        label, Modifier.weight(1f),
+                        style = if (on) Abo.type.bodyStrong else Abo.type.body,
+                        color = if (on) c.onPrimarySoft else c.ink,
+                    )
+                    if (on) com.abosmra.app.ui.icons.Glyph(com.abosmra.app.ui.icons.AboIcons.Check, null, size = 22.dp, tint = c.primary)
+                }
+            }
         }
     }
 }

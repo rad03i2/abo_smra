@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -38,12 +39,14 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
 import com.abosmra.app.AppViewModel
@@ -139,16 +142,19 @@ fun PinPad(
     modifier: Modifier = Modifier,
     extra: (@Composable () -> Unit)? = null,
 ) {
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        listOf(listOf(1, 2, 3), listOf(4, 5, 6), listOf(7, 8, 9)).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(22.dp)) {
-                row.forEach { d -> PadKey(onDark, label = "⁦$d⁩", onClick = { onDigit(d) }) }
+    // لوحة الأرقام تبقى 1-2-3 من اليسار لليمين دائمًا (كلوحة الهاتف) حتى في الواجهة العربية
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Column(modifier, verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            listOf(listOf(1, 2, 3), listOf(4, 5, 6), listOf(7, 8, 9)).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(22.dp)) {
+                    row.forEach { d -> PadKey(onDark, label = "\u2066$d\u2069", onClick = { onDigit(d) }) }
+                }
             }
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(22.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(KEY), contentAlignment = Alignment.Center) { extra?.invoke() }
-            PadKey(onDark, label = "⁦0⁩", onClick = { onDigit(0) })
-            PadKey(onDark, icon = AboIcons.Backspace, description = stringResource(R.string.cd_backspace), onClick = onBackspace)
+            Row(horizontalArrangement = Arrangement.spacedBy(22.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(KEY), contentAlignment = Alignment.Center) { extra?.invoke() }
+                PadKey(onDark, label = "\u20660\u2069", onClick = { onDigit(0) })
+                PadKey(onDark, icon = AboIcons.Backspace, description = stringResource(R.string.cd_backspace), onClick = onBackspace)
+            }
         }
     }
 }

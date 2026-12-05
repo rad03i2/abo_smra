@@ -115,7 +115,7 @@ fun StatTile(
     AboCard(modifier, padding = PaddingValues(14.dp)) {
         IconBadge(icon, tone, size = 36.dp, iconSize = 20.dp)
         VSpace(10.dp)
-        FitText("⁦$value⁩", Abo.type.amountLarge, color = c.ink)
+        FitText("\u2066$value\u2069", Abo.type.amountLarge, color = c.ink)
         Text(label, style = Abo.type.bodySmall, color = c.inkMid, maxLines = 2)
         if (sub != null) Text(sub, style = Abo.type.caption, color = c.inkSoft, maxLines = 1)
     }
@@ -225,7 +225,7 @@ fun LedgerCard(
                             maxLines = 1,
                         )
                         Text(
-                            stringResource(R.string.ledger_balance, "⁦${e.balance.fmt()}⁩"),
+                            stringResource(R.string.ledger_balance, "\u2066${e.balance.fmt()}\u2069"),
                             style = Abo.type.caption, color = c.inkSoft, maxLines = 1,
                         )
                     }

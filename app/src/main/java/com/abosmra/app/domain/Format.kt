@@ -22,7 +22,7 @@ fun Long.fmt(): String = intFormat().format(this)
 fun money(v: Double, cur: String): String = "${v.fmt()} $cur"
 
 /** عزل اتجاهي (LRI … PDI) حتى تبقى الإشارة والأرقام بترتيبها داخل النص العربي */
-fun ltr(s: String): String = "⁦$s⁩"
+fun ltr(s: String): String = "\u2066$s\u2069"
 
 /** مبلغ بإشارة صريحة: +5,000 أو −5,000 (معزول اتجاهيًا) */
 fun signed(v: Double): String {

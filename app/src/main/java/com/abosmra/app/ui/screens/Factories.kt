@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -45,6 +46,7 @@ import com.abosmra.app.ui.components.Amount
 import com.abosmra.app.ui.components.Avatar
 import com.abosmra.app.ui.components.ConfirmDialog
 import com.abosmra.app.ui.components.EmptyState
+import com.abosmra.app.ui.components.FitText
 import com.abosmra.app.ui.components.HeroAction
 import com.abosmra.app.ui.components.LocalFeedback
 import com.abosmra.app.ui.components.QuickAction
@@ -118,10 +120,10 @@ fun FactoriesScreen(state: AppState, vm: AppViewModel, onOpen: (Long) -> Unit) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Avatar(s.factory.name, icon = AboIcons.Factory)
                                 Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
-                                    Text(s.factory.name, style = Abo.type.titleSmall, color = c.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    Text(s.factory.name, style = Abo.type.titleSmall, color = c.ink, maxLines = 2, overflow = TextOverflow.Ellipsis)
                                     Text(
                                         stringResource(R.string.factory_row_sub, r.refills(s.refillCount), r.cylinders(s.qtyRefilled)),
-                                        style = Abo.type.bodySmall, color = c.inkMid, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                        style = Abo.type.bodySmall, color = c.inkMid, maxLines = 2, overflow = TextOverflow.Ellipsis,
                                     )
                                 }
                                 DebtLabel(s.debt, cur, creditLabel = R.string.balance_factory_credit)
@@ -141,9 +143,9 @@ fun FactoriesScreen(state: AppState, vm: AppViewModel, onOpen: (Long) -> Unit) {
 @Composable
 private fun HeaderStat(label: String, value: String, modifier: Modifier = Modifier) {
     val c = Abo.colors
-    Column(modifier.padding(horizontal = 12.dp), horizontalAlignment = Alignment.Start) {
-        Text(label, style = Abo.type.labelSmall, color = c.onHeroMid, maxLines = 1)
-        Text("⁦$value⁩", style = Abo.type.amount, color = c.onHero, maxLines = 1)
+    Column(modifier.fillMaxHeight().padding(horizontal = 12.dp), verticalArrangement = Arrangement.SpaceBetween, horizontalAlignment = Alignment.Start) {
+        Text(label, style = Abo.type.labelSmall, color = c.onHeroMid, maxLines = 2)
+        FitText("\u2066$value\u2069", Abo.type.amount, color = c.onHero)
     }
 }
 

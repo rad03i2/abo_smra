@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -62,12 +63,18 @@ fun ScreenHeader(
             .clip(HeroShape)
             .background(Brush.verticalGradient(listOf(c.heroTop, c.heroBottom)))
     ) {
-        // اسطوانة كبيرة خافتة كعلامة مائية في الزاوية
-        Glyph(
-            AboIcons.Cylinder, null, size = 190.dp,
-            tint = c.onHero, accent = c.onHero, softAlpha = 0f, accentSoftAlpha = 0f,
-            modifier = Modifier.align(Alignment.TopStart).padding(start = 8.dp, top = 12.dp).alpha(0.06f),
-        )
+        // اسطوانة كبيرة خافتة كعلامة مائية في الزاوية؛ لا تؤثر على ارتفاع الرأس (يُقصّ ما يتجاوزه)
+        Box(Modifier.matchParentSize()) {
+            Glyph(
+                AboIcons.Cylinder, null, size = 190.dp,
+                tint = c.onHero, accent = c.onHero, softAlpha = 0f, accentSoftAlpha = 0f,
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .wrapContentSize(Alignment.TopStart, unbounded = true)
+                    .padding(start = 8.dp, top = 12.dp)
+                    .alpha(0.06f),
+            )
+        }
         Column(
             Modifier
                 .statusBarsPadding()
@@ -80,7 +87,7 @@ fun ScreenHeader(
                     Box(Modifier.width(8.dp))
                 }
                 Column(Modifier.weight(1f).padding(vertical = 6.dp)) {
-                    Text(title, style = Abo.type.headline.copy(fontSize = Abo.type.headline.fontSize * 1.05f), color = c.onHero, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(title, style = Abo.type.headline.copy(fontSize = Abo.type.headline.fontSize * 1.05f), color = c.onHero, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     if (subtitle != null) Text(subtitle, style = Abo.type.bodySmall, color = c.onHeroMid, maxLines = 2)
                 }
                 actions()

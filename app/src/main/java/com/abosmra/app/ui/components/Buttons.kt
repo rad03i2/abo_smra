@@ -89,7 +89,8 @@ fun AboButton(
                         text,
                         style = if (size == ButtonSize.Small) Abo.type.label else Abo.type.button,
                         color = fg,
-                        maxLines = 1,
+                        textAlign = TextAlign.Center,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
@@ -132,20 +133,29 @@ fun QuickAction(
     tone: Tone,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    loading: Boolean = false,
 ) {
     val c = Abo.colors
     Column(
         modifier
+            .alpha(if (enabled || loading) 1f else 0.45f)
             .clip(AboShapes.lg)
             .background(c.surface)
             .border(1.dp, c.outline.copy(alpha = 0.7f), AboShapes.lg)
-            .bounceClick(haptic = true, label = label, onClick = onClick)
+            .bounceClick(enabled = enabled && !loading, haptic = true, label = label, onClick = onClick)
             .padding(vertical = 14.dp, horizontal = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        IconBadge(icon, tone, size = 48.dp, iconSize = 26.dp, shape = AboShapes.md)
-        Text(label, style = Abo.type.label, color = c.ink, textAlign = TextAlign.Center, maxLines = 1)
+        if (loading) {
+            Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator(Modifier.size(26.dp), color = tone.colors().fg, strokeWidth = 3.dp)
+            }
+        } else {
+            IconBadge(icon, tone, size = 48.dp, iconSize = 26.dp, shape = AboShapes.md)
+        }
+        FitText(label, Abo.type.label, color = c.ink, minSize = 10f)
     }
 }
 

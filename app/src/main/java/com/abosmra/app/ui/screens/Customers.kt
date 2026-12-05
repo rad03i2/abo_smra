@@ -57,6 +57,8 @@ import com.abosmra.app.ui.components.LocalFeedback
 import com.abosmra.app.ui.components.QuickAction
 import com.abosmra.app.ui.components.ScreenHeader
 import com.abosmra.app.ui.components.SearchBox
+import com.abosmra.app.ui.components.OptionSheet
+import com.abosmra.app.ui.components.MenuChip
 import com.abosmra.app.ui.components.SectionHeader
 import com.abosmra.app.ui.components.SelectChip
 import com.abosmra.app.ui.components.Tone
@@ -88,6 +90,12 @@ fun CustomersScreen(state: AppState, vm: AppViewModel, onOpen: (Long) -> Unit) {
     var area by rememberSaveable { mutableStateOf<String?>(null) }
     val filter = CustomerFilter.entries[filterIdx]
     val sort = CustomerSort.entries[sortIdx]
+    var showSortMenu by rememberSaveable { mutableStateOf(false) }
+    var showAreaMenu by rememberSaveable { mutableStateOf(false) }
+    val sortLabels = listOf(
+        stringResource(R.string.sort_debt), stringResource(R.string.sort_name),
+        stringResource(R.string.sort_recent), stringResource(R.string.sort_oldest),
+    )
 
     // طلب من الرئيسية: افتح على «المتأخرون»
     val overdueRequest by vm.showOverdueRequest.collectAsStateWithLifecycle()
@@ -144,17 +152,22 @@ fun CustomersScreen(state: AppState, vm: AppViewModel, onOpen: (Long) -> Unit) {
                 SelectChip(stringResource(R.string.filter_settled), filter == CustomerFilter.SETTLED, { filterIdx = 2 })
                 SelectChip(stringResource(R.string.filter_overdue), filter == CustomerFilter.OVERDUE, { filterIdx = 3 }, icon = AboIcons.Clock)
             }
+            // الترتيب والمنطقة في قائمتين منسدلتين بدل صفّين طويلين من الشرائح
             ChipRow(padding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 4.dp)) {
-                SelectChip(stringResource(R.string.sort_debt), sort == CustomerSort.DEBT, { sortIdx = 0 }, icon = AboIcons.Sort)
-                SelectChip(stringResource(R.string.sort_name), sort == CustomerSort.NAME, { sortIdx = 1 })
-                SelectChip(stringResource(R.string.sort_recent), sort == CustomerSort.RECENT, { sortIdx = 2 })
-                SelectChip(stringResource(R.string.sort_oldest), sort == CustomerSort.OLDEST, { sortIdx = 3 })
-            }
-            if (state.areas.isNotEmpty()) {
-                ChipRow(padding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 4.dp)) {
-                    SelectChip(stringResource(R.string.all_areas), area == null, { area = null }, icon = AboIcons.Area)
-                    state.areas.forEach { a -> SelectChip(a, area == a, { area = if (area == a) null else a }) }
+                MenuChip(sortLabels[sortIdx], { showSortMenu = true }, icon = AboIcons.Sort)
+                if (state.areas.isNotEmpty()) {
+                    MenuChip(area ?: stringResource(R.string.all_areas), { showAreaMenu = true }, icon = AboIcons.Area, active = area != null)
                 }
+            }
+            if (showSortMenu) {
+                OptionSheet(stringResource(R.string.sort_title), sortLabels, sortIdx, { sortIdx = it }) { showSortMenu = false }
+            }
+            if (showAreaMenu) {
+                val areaOptions = listOf(stringResource(R.string.all_areas)) + state.areas
+                OptionSheet(
+                    stringResource(R.string.area_title), areaOptions, if (area == null) 0 else areaOptions.indexOf(area).coerceAtLeast(0),
+                    { area = if (it == 0) null else areaOptions[it] },
+                ) { showAreaMenu = false }
             }
 
             if (state.loaded && list.isEmpty()) {
@@ -202,10 +215,10 @@ private fun CustomerRow(s: CustomerSummary, cur: String, now: Long, onClick: () 
         Row(verticalAlignment = Alignment.CenterVertically) {
             Avatar(s.customer.name)
             Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
-                Text(s.customer.name, style = Abo.type.titleSmall, color = c.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(s.customer.name, style = Abo.type.titleSmall, color = c.ink, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Text(
                     stringResource(R.string.customer_row_sub, s.customer.area.ifBlank { stringResource(R.string.no_area) }, r.cylinders(s.qtyBought)),
-                    style = Abo.type.bodySmall, color = c.inkMid, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    style = Abo.type.bodySmall, color = c.inkMid, maxLines = 2, overflow = TextOverflow.Ellipsis,
                 )
             }
             DebtLabel(s.debt, cur, ageDays = if (s.debt > 0.5) s.debtDays(now) else null)
@@ -269,7 +282,7 @@ private fun CustomerDetailContent(s: CustomerSummary, state: AppState, vm: AppVi
     Column(Modifier.fillMaxSize().background(c.page)) {
         ScreenHeader(
             title = s.customer.name,
-            subtitle = listOf(s.customer.area, s.customer.phone).filter { it.isNotBlank() }.joinToString(" • ")
+            subtitle = listOf(s.customer.area, s.customer.phone).filter { it.isNotBlank() }.joinToString(" •\u00A0")
                 .ifBlank { stringResource(R.string.customer_default_subtitle) },
             leading = { HeroAction(AboIcons.ArrowBack, stringResource(R.string.action_back), onBack) },
             actions = {

@@ -28,12 +28,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -49,14 +51,21 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.TextUnitType
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.abosmra.app.domain.fmt
 import com.abosmra.app.ui.icons.AboIcon
 import com.abosmra.app.ui.icons.Glyph
@@ -174,7 +183,7 @@ fun SectionHeader(
 fun AboDivider(modifier: Modifier = Modifier, inset: Dp = 0.dp) {
     Box(
         modifier
-            .padding(start = inset)
+            .padding(horizontal = inset)
             .fillMaxWidth()
             .height(1.dp)
             .background(Abo.colors.outline)
@@ -334,7 +343,7 @@ fun Amount(
     val shown = if (animate) animatedNumber(value, countUp) else value
     val v = if (absolute) abs(shown) else shown
     Row(modifier, verticalAlignment = Alignment.Bottom) {
-        Text("⁦${v.fmt()}⁩", style = style, color = color, maxLines = 1)
+        Text("\u2066${v.fmt()}\u2069", style = style, color = color, maxLines = 1)
         Spacer(Modifier.width(4.dp))
         Text(
             currency,
@@ -392,7 +401,11 @@ fun SkeletonBlock(modifier: Modifier = Modifier, shape: Shape = AboShapes.md) {
 
 // ---------------------------------------------------------------- نص يتقلّص ليتّسع في عرضه
 
-/** نص من سطر واحد يصغّر خطه تدريجيًا حتى يتّسع في العرض المتاح (للمبالغ الكبيرة في بطاقات ضيقة) */
+/**
+ * نص من سطر واحد يصغّر خطه حتى يتّسع في العرض المتاح (للمبالغ والتسميات في بطاقات ضيقة مع الخط الكبير).
+ * الحساب حتمي: يُقاس النص بالعرض الذي يعطيه الأب فعلًا، فيخرج المقاس نفسه دائمًا لنفس النص والعرض
+ * (بدل تصغير متكرر يتأثر بتوقيت القياس). لا يُرسم النص قبل معرفة العرض كي لا يظهر مقطوعًا للحظة.
+ */
 @Composable
 fun FitText(
     text: String,
@@ -401,18 +414,50 @@ fun FitText(
     color: Color = Abo.colors.ink,
     minSize: Float = 11f,
 ) {
-    var size by remember(text, style) { mutableStateOf(style.fontSize) }
-    var ready by remember(text, style) { mutableStateOf(false) }
-    androidx.compose.material3.Text(
+    val measurer = rememberTextMeasurer()
+    val effective = LocalTextStyle.current.merge(style) // النمط نفسه الذي يرسمه Text فعليًا
+    var avail by remember { mutableIntStateOf(WIDTH_UNKNOWN) }
+    // [آخر عرض مُبلَّغ، عدد مرات التغيير]: غير مرصود كحالة كي لا يتسبب بإعادة تركيب إضافية
+    val reported = remember { intArrayOf(WIDTH_UNKNOWN, 0) }
+    val size = remember(text, effective, avail, minSize) { shrinkToFit(measurer, text, effective, avail, minSize) }
+    Text(
         text,
-        modifier.drawWithContent { if (ready) drawContent() },
+        modifier
+            .layout { measurable, constraints ->
+                val w = if (constraints.hasBoundedWidth) constraints.maxWidth else Constraints.Infinity
+                val placeable = measurable.measure(constraints)
+                layout(placeable.width, placeable.height) {
+                    // يُكتب العرض أثناء الوضع الفعلي فقط (لا أثناء قياسات الأحجام الذاتية التي تمرّر قيودًا مؤقتة)
+                    if (w != reported[0] && reported[1] < MAX_WIDTH_CHANGES) {
+                        reported[0] = w
+                        reported[1]++
+                        avail = w
+                    }
+                    placeable.place(0, 0)
+                }
+            }
+            .drawWithContent { if (avail != WIDTH_UNKNOWN) drawContent() },
         color = color,
         style = style.copy(fontSize = size),
         maxLines = 1,
         softWrap = false,
-        onTextLayout = { r ->
-            if (r.didOverflowWidth && size.value > minSize) size = androidx.compose.ui.unit.TextUnit(size.value * 0.92f, androidx.compose.ui.unit.TextUnitType.Sp)
-            else ready = true
-        },
     )
+}
+
+private const val WIDTH_UNKNOWN = -1
+
+/** حارس: إن تذبذب العرض باستمرار (قيود غير مستقرة) نثبّت آخر قيمة بدل إعادة الرسم بلا نهاية */
+private const val MAX_WIDTH_CHANGES = 12
+
+/** أكبر مقاس خط (بين الأصلي والأدنى) يتّسع فيه النص في [availPx] */
+private fun shrinkToFit(measurer: TextMeasurer, text: String, style: TextStyle, availPx: Int, minSize: Float): TextUnit {
+    val base = style.fontSize
+    if (availPx == WIDTH_UNKNOWN || availPx == Constraints.Infinity || base.type != TextUnitType.Sp) return base
+    var size = base.value
+    while (size > minSize) {
+        val width = measurer.measure(text, style.copy(fontSize = size.sp), softWrap = false, maxLines = 1).size.width
+        if (width <= availPx) break
+        size *= 0.94f
+    }
+    return maxOf(size, minOf(minSize, base.value)).sp
 }
