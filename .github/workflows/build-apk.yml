@@ -88,10 +88,19 @@ jobs:
           grep -q "name='com.abosmra.app'" /tmp/badging.txt
           grep -q "versionCode='${{ steps.ver.outputs.code }}'" /tmp/badging.txt
           grep -q "versionName='${{ steps.ver.outputs.name }}'" /tmp/badging.txt
-          if "$AAPT" dump permissions "$APK" | grep -q "android.permission.INTERNET"; then
-            echo "::error::INTERNET permission must not be present"
-            exit 1
-          fi
+          # الأذونات المسموحة فقط. أي إذن جديد يجب أن يُضاف هنا عمدًا ويُشرح في docs/DECISIONS.md.
+          # INTERNET و REQUEST_INSTALL_PACKAGES لميزة «تحديث التطبيق» وحدها (القرار 27)، والباقي تضيفه مكتبة البصمة.
+          ALLOWED="android.permission.INTERNET android.permission.REQUEST_INSTALL_PACKAGES android.permission.USE_BIOMETRIC android.permission.USE_FINGERPRINT com.abosmra.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+          "$AAPT" dump permissions "$APK" | tee /tmp/perms.txt
+          for p in $(grep -oE "^uses-permission[a-z0-9-]*: name='[^']+'" /tmp/perms.txt | sed -E "s/.*name='([^']+)'/\1/"); do
+            case " $ALLOWED " in
+              *" $p "*) ;;
+              *) echo "::error::Unexpected permission in APK: $p"; exit 1 ;;
+            esac
+          done
+          for need in android.permission.INTERNET android.permission.REQUEST_INSTALL_PACKAGES; do
+            grep -q "name='$need'" /tmp/perms.txt || { echo "::error::Missing permission (update feature needs it): $need"; exit 1; }
+          done
           cp "$APK" AboSmra.apk
           ls -l AboSmra.apk
 
