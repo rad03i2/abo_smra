@@ -1,5 +1,6 @@
 package com.abosmra.app.data
 
+import com.abosmra.app.ROBOLECTRIC_SDK
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -14,7 +15,7 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [34])
+@Config(sdk = [ROBOLECTRIC_SDK])
 class RepositoryTest {
     private lateinit var db: AppDatabase
     private lateinit var repo: Repository

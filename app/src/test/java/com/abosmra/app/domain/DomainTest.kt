@@ -25,9 +25,9 @@ class DomainTest {
         assertEquals("0", 0.4.fmt())
         assertEquals("1", 0.5.fmt())
         assertEquals("12,000 د.ع", money(12000.0, "د.ع"))
-        assertEquals("⁦+5,000⁩", signed(5000.0))
-        assertEquals("⁦−5,000⁩", signed(-5000.0))
-        assertEquals("⁦0⁩", signed(0.2))
+        assertEquals("\u2066+5,000\u2069", signed(5000.0))
+        assertEquals("\u2066−5,000\u2069", signed(-5000.0))
+        assertEquals("\u20660\u2069", signed(0.2))
     }
 
     @Test

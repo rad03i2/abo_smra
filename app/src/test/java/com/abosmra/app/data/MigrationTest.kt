@@ -1,5 +1,6 @@
 package com.abosmra.app.data
 
+import com.abosmra.app.ROBOLECTRIC_SDK
 import androidx.room.Room
 import androidx.room.testing.MigrationTestHelper
 import androidx.test.core.app.ApplicationProvider
@@ -19,7 +20,7 @@ import org.robolectric.annotation.Config
  * تُرحَّل إلى الإصدار 2 دون أن يضيع أو يتغير أي رقم.
  */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [34])
+@Config(sdk = [ROBOLECTRIC_SDK])
 class MigrationTest {
 
     private val dbName = "migration-test.db"
