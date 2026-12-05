@@ -1,4 +1,5 @@
-package com.abosmra.app
+// نسخة مطابقة لمنطق الحسابات في الإصدار 2.0 (Logic.kt) — مرجع لاختبار أن النتائج لم تتغير. لا تعدّلها.
+package com.abosmra.app.legacy
 
 import com.abosmra.app.data.Customer
 import com.abosmra.app.data.CustomerPayment

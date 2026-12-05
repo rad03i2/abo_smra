@@ -1,0 +1,182 @@
+package com.abosmra.app.ui.theme
+
+import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Immutable
+import androidx.compose.ui.graphics.Color
+
+/**
+ * ألوان التطبيق الدلالية. كل لون نص هنا مختبَر في `ContrastTest`
+ * ليحقق تباين ≥4.5:1 على الخلفيات التي يظهر عليها، في الوضعين الفاتح والداكن.
+ */
+@Immutable
+data class AboColors(
+    val isDark: Boolean,
+    // الأسطح
+    val page: Color,
+    val surface: Color,
+    val surfaceAlt: Color,
+    val outline: Color,
+    val outlineStrong: Color,
+    // النصوص
+    val ink: Color,
+    val inkMid: Color,
+    val inkSoft: Color,
+    val inkFaint: Color,
+    // الهوية
+    val navy: Color,
+    val primary: Color,
+    val primaryContainer: Color,
+    val onPrimaryContainer: Color,
+    val primarySoft: Color,
+    val onPrimarySoft: Color,
+    val flame: Color,
+    val onFlame: Color,
+    val flameText: Color,
+    val flameSoft: Color,
+    // الحالات
+    val success: Color,
+    val successSoft: Color,
+    val danger: Color,
+    val dangerSoft: Color,
+    val warning: Color,
+    val warningSoft: Color,
+    val info: Color,
+    val infoSoft: Color,
+    // رأس الصفحة الرئيسية
+    val heroTop: Color,
+    val heroBottom: Color,
+    val onHero: Color,
+    val onHeroMid: Color,
+    // الأيقونات
+    val iconMain: Color,
+    val iconAccent: Color,
+    // متفرقات
+    val scrim: Color,
+    val shadow: Color,
+    val snackbar: Color,
+    val onSnackbar: Color,
+)
+
+val LightColors = AboColors(
+    isDark = false,
+    page = Color(0xFFF3F6FB),
+    surface = Color(0xFFFFFFFF),
+    surfaceAlt = Color(0xFFEEF2F8),
+    outline = Color(0xFFDDE4EF),
+    outlineStrong = Color(0xFFC2CDDE),
+    ink = Color(0xFF0E1A33),
+    inkMid = Color(0xFF45526B),
+    inkSoft = Color(0xFF5B687F),
+    inkFaint = Color(0xFF9AA6BA),
+    navy = Color(0xFF0A2A5E),
+    primary = Color(0xFF1456B8),
+    primaryContainer = Color(0xFF1456B8),
+    onPrimaryContainer = Color(0xFFFFFFFF),
+    primarySoft = Color(0xFFE7EFFC),
+    onPrimarySoft = Color(0xFF0A2A5E),
+    flame = Color(0xFFFF7A1A),
+    onFlame = Color(0xFF0A2A5E),
+    flameText = Color(0xFFB53B0A),
+    flameSoft = Color(0xFFFFEDE0),
+    success = Color(0xFF127535),
+    successSoft = Color(0xFFE3F4E8),
+    danger = Color(0xFFCE1F3E),
+    dangerSoft = Color(0xFFFDE8EC),
+    warning = Color(0xFFA85007),
+    warningSoft = Color(0xFFFEF1D6),
+    info = Color(0xFF0F766E),
+    infoSoft = Color(0xFFDDF3F1),
+    heroTop = Color(0xFF0A2A5E),
+    heroBottom = Color(0xFF1456B8),
+    onHero = Color(0xFFFFFFFF),
+    onHeroMid = Color(0xFFD2DDF0),
+    iconMain = Color(0xFF0A2A5E),
+    iconAccent = Color(0xFFFF7A1A),
+    scrim = Color(0x660A1428),
+    shadow = Color(0xFF0A2A5E),
+    snackbar = Color(0xFF0E1A33),
+    onSnackbar = Color(0xFFF3F6FB),
+)
+
+val DarkColors = AboColors(
+    isDark = true,
+    page = Color(0xFF0A111F),
+    surface = Color(0xFF121B2E),
+    surfaceAlt = Color(0xFF19243A),
+    outline = Color(0xFF233049),
+    outlineStrong = Color(0xFF34425E),
+    ink = Color(0xFFE9EEF8),
+    inkMid = Color(0xFFB3BFD3),
+    inkSoft = Color(0xFF93A0B8),
+    inkFaint = Color(0xFF5D6A82),
+    navy = Color(0xFFCFE0FF),
+    primary = Color(0xFF8AB4F8),
+    primaryContainer = Color(0xFF2F6FDB),
+    onPrimaryContainer = Color(0xFFFFFFFF),
+    primarySoft = Color(0xFF1B2B4A),
+    onPrimarySoft = Color(0xFFCFE0FF),
+    flame = Color(0xFFFF8A3D),
+    onFlame = Color(0xFF0A1A33),
+    flameText = Color(0xFFFFA061),
+    flameSoft = Color(0xFF3D2414),
+    success = Color(0xFF5BD68A),
+    successSoft = Color(0xFF143524),
+    danger = Color(0xFFFF8197),
+    dangerSoft = Color(0xFF3D1A24),
+    warning = Color(0xFFF6C056),
+    warningSoft = Color(0xFF3A2E12),
+    info = Color(0xFF4FD1C5),
+    infoSoft = Color(0xFF11332F),
+    heroTop = Color(0xFF0F2244),
+    heroBottom = Color(0xFF1A3A70),
+    onHero = Color(0xFFFFFFFF),
+    onHeroMid = Color(0xFFC3D0E8),
+    iconMain = Color(0xFFDCE6F7),
+    iconAccent = Color(0xFFFF8A3D),
+    scrim = Color(0x99000000),
+    shadow = Color(0xFF000000),
+    snackbar = Color(0xFFE9EEF8),
+    onSnackbar = Color(0xFF0E1A33),
+)
+
+/** يربط ألواننا بنظام Material حتى تأخذ مكوّناته الجاهزة (التقويم، الصفحات السفلية…) نفس الهوية */
+fun AboColors.toMaterial(): ColorScheme {
+    val base = if (isDark) darkColorScheme() else lightColorScheme()
+    return base.copy(
+        primary = primaryContainer,
+        onPrimary = onPrimaryContainer,
+        primaryContainer = primarySoft,
+        onPrimaryContainer = onPrimarySoft,
+        secondary = flame,
+        onSecondary = onFlame,
+        secondaryContainer = flameSoft,
+        onSecondaryContainer = if (isDark) flameText else navy,
+        tertiary = info,
+        background = page,
+        onBackground = ink,
+        surface = surface,
+        onSurface = ink,
+        surfaceVariant = surfaceAlt,
+        onSurfaceVariant = inkMid,
+        surfaceTint = Color.Transparent,
+        surfaceContainerLowest = surface,
+        surfaceContainerLow = surface,
+        surfaceContainer = surface,
+        surfaceContainerHigh = surface,
+        surfaceContainerHighest = surfaceAlt,
+        surfaceBright = surface,
+        surfaceDim = page,
+        inverseSurface = snackbar,
+        inverseOnSurface = onSnackbar,
+        inversePrimary = flame,
+        outline = outlineStrong,
+        outlineVariant = outline,
+        error = danger,
+        onError = if (isDark) onFlame else Color.White,
+        errorContainer = dangerSoft,
+        onErrorContainer = danger,
+        scrim = scrim,
+    )
+}

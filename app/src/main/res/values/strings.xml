@@ -1,4 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">أبو سمرة</string>
+
+    <!-- إجراءات عامة -->
+    <string name="action_done">تم</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_edit">تعديل</string>
+    <string name="action_undo">تراجع</string>
+    <string name="action_back">رجوع</string>
+    <string name="action_call">اتصال</string>
+    <string name="action_share">مشاركة</string>
+    <string name="action_restore">استعادة</string>
+    <string name="action_next">التالي</string>
+    <string name="action_skip">تخطّي</string>
+    <string name="action_start">ابدأ</string>
+    <string name="action_continue">متابعة</string>
+    <string name="action_more">المزيد</string>
+
+    <!-- وصف للأيقونات بلا نص -->
+    <string name="cd_increase">زيادة</string>
+    <string name="cd_decrease">إنقاص</string>
+    <string name="cd_clear">مسح النص</string>
 </resources>
