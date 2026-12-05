@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- اختصارات الضغط المطوّل على أيقونة التطبيق -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="sale"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_sale"
+        android:shortcutShortLabel="@string/shortcut_sale_short"
+        android:shortcutLongLabel="@string/shortcut_sale_long">
+        <intent
+            android:action="com.abosmra.app.action.SALE"
+            android:targetPackage="com.abosmra.app"
+            android:targetClass="com.abosmra.app.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="payment"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_payment"
+        android:shortcutShortLabel="@string/shortcut_payment_short"
+        android:shortcutLongLabel="@string/shortcut_payment_long">
+        <intent
+            android:action="com.abosmra.app.action.PAYMENT"
+            android:targetPackage="com.abosmra.app"
+            android:targetClass="com.abosmra.app.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="refill"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_refill"
+        android:shortcutShortLabel="@string/shortcut_refill_short"
+        android:shortcutLongLabel="@string/shortcut_refill_long">
+        <intent
+            android:action="com.abosmra.app.action.REFILL"
+            android:targetPackage="com.abosmra.app"
+            android:targetClass="com.abosmra.app.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="customer_add"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_customer_add"
+        android:shortcutShortLabel="@string/shortcut_customer_short"
+        android:shortcutLongLabel="@string/shortcut_customer_long">
+        <intent
+            android:action="com.abosmra.app.action.CUSTOMER"
+            android:targetPackage="com.abosmra.app"
+            android:targetClass="com.abosmra.app.MainActivity" />
+    </shortcut>
+</shortcuts>

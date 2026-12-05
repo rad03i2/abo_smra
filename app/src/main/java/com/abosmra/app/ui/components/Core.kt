@@ -34,6 +34,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -387,4 +388,31 @@ fun Modifier.shimmer(): Modifier = composed {
 @Composable
 fun SkeletonBlock(modifier: Modifier = Modifier, shape: Shape = AboShapes.md) {
     Box(modifier.clip(shape).shimmer())
+}
+
+// ---------------------------------------------------------------- نص يتقلّص ليتّسع في عرضه
+
+/** نص من سطر واحد يصغّر خطه تدريجيًا حتى يتّسع في العرض المتاح (للمبالغ الكبيرة في بطاقات ضيقة) */
+@Composable
+fun FitText(
+    text: String,
+    style: TextStyle,
+    modifier: Modifier = Modifier,
+    color: Color = Abo.colors.ink,
+    minSize: Float = 11f,
+) {
+    var size by remember(text, style) { mutableStateOf(style.fontSize) }
+    var ready by remember(text, style) { mutableStateOf(false) }
+    androidx.compose.material3.Text(
+        text,
+        modifier.drawWithContent { if (ready) drawContent() },
+        color = color,
+        style = style.copy(fontSize = size),
+        maxLines = 1,
+        softWrap = false,
+        onTextLayout = { r ->
+            if (r.didOverflowWidth && size.value > minSize) size = androidx.compose.ui.unit.TextUnit(size.value * 0.92f, androidx.compose.ui.unit.TextUnitType.Sp)
+            else ready = true
+        },
+    )
 }

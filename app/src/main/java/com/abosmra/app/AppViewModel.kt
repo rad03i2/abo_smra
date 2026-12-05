@@ -69,6 +69,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { runCatching { repo.purgeTrash() } }
     }
 
+    /** طلب من الرئيسية لفتح قائمة الزبائن على فلتر «المتأخرون» */
+    val showOverdueRequest = MutableStateFlow(false)
+
     // ---------------------------------------------------------------- حفظ
     fun saveCustomer(c: Customer, onDone: (Long) -> Unit = {}) {
         viewModelScope.launch { onDone(repo.saveCustomer(c)) }

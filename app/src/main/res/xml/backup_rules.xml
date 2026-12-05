@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    أندرويد ≤ 11: لا يُرفع شيء من بيانات التطبيق إلى حساب Google تلقائيًا.
+    بيانات الديون تبقى على الهاتف فقط؛ النسخ الاحتياطي يدوي بيد المستخدم (الإعدادات ← حفظ نسخة).
+-->
+<full-backup-content>
+    <exclude domain="database" path="." />
+    <exclude domain="sharedpref" path="." />
+</full-backup-content>

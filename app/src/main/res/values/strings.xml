@@ -338,6 +338,7 @@
     <string name="set_backup_restore">استعادة نسخة</string>
     <string name="set_backup_last">آخر نسخة احتياطية: %s</string>
     <string name="set_backup_never">لم تُحفظ نسخة بعد</string>
+    <string name="backup_file_prefix">نسخة-أبو-سمرة</string>
     <string name="backup_saved">تم حفظ النسخة الاحتياطية</string>
     <string name="backup_failed">تعذّر حفظ النسخة الاحتياطية</string>
     <string name="restore_title">استعادة نسخة احتياطية؟</string>
